@@ -1,0 +1,5057 @@
+<!DOCTYPE html>
+<!-- saved from url=(0098)file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#dashboard -->
+<html lang="en" data-theme="cyber"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartTrack AI — Autonomous Application Intelligence &amp; Guidance Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./SmartTrack AI — Autonomous Application Intelligence &amp; Guidance Platform_files/css2" rel="stylesheet">
+<style>
+/* ==========================================================================
+   SMARTTRACK AI — CORE DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+  --bg-midnight: #060913;
+  --bg-deep: #0a1026;
+  --bg-canvas: #090e24;
+  --bg-card: rgba(13, 21, 46, 0.75);
+  --bg-card-hover: rgba(18, 30, 66, 0.88);
+  --bg-card-solid: #0d152e;
+  --bg-card-light: rgba(255, 255, 255, 0.04);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(59, 130, 246, 0.35);
+  --border-glow-cyan: rgba(6, 182, 212, 0.4);
+  --border-glow-violet: rgba(139, 92, 246, 0.4);
+  
+  --pri-blue: #3b82f6;
+  --pri-electric: #2563eb;
+  --pri-cyan: #06b6d4;
+  --pri-cyan-bright: #22d3ee;
+  --pri-violet: #8b5cf6;
+  --pri-violet-bright: #a78bfa;
+  --acc-emerald: #10b981;
+  --acc-amber: #f59e0b;
+  --acc-rose: #ef4444;
+  
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-sub: #64748b;
+  
+  --glow-blue: 0 0 25px rgba(59, 130, 246, 0.25);
+  --glow-cyan: 0 0 25px rgba(6, 182, 212, 0.3);
+  --glow-violet: 0 0 25px rgba(139, 92, 246, 0.3);
+  --glow-emerald: 0 0 25px rgba(16, 185, 129, 0.3);
+  
+  --sidebar-w: 260px;
+  --sidebar-w-collapsed: 78px;
+  --topbar-h: 70px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+  --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="cyber"] {
+  --bg-midnight: #030612;
+  --bg-deep: #080a1c;
+  --bg-canvas: #06091a;
+  --bg-card: rgba(12, 16, 42, 0.82);
+  --bg-card-hover: rgba(20, 26, 62, 0.92);
+  --pri-blue: #00f0ff;
+  --pri-electric: #00a6ff;
+  --pri-cyan: #00f0ff;
+  --pri-violet: #d946ef;
+  --border-glass: rgba(0, 240, 255, 0.15);
+  --border-glow: rgba(0, 240, 255, 0.5);
+  --text-main: #ffffff;
+  --text-muted: #a5b4fc;
+}
+
+[data-theme="light"] {
+  --bg-midnight: #f8fafc;
+  --bg-deep: #eef2f6;
+  --bg-canvas: #f1f5f9;
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --bg-card-hover: rgba(255, 255, 255, 0.98);
+  --bg-card-solid: #ffffff;
+  --bg-card-light: rgba(0, 0, 0, 0.03);
+  --border-glass: rgba(0, 0, 0, 0.08);
+  --border-glow: rgba(37, 99, 235, 0.3);
+  --border-glow-cyan: rgba(6, 182, 212, 0.3);
+  --border-glow-violet: rgba(139, 92, 246, 0.3);
+  --pri-blue: #2563eb;
+  --pri-electric: #1d4ed8;
+  --pri-cyan: #0891b2;
+  --pri-violet: #7c3aed;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-sub: #64748b;
+  --glow-blue: 0 4px 20px rgba(37, 99, 235, 0.12);
+  --glow-cyan: 0 4px 20px rgba(6, 182, 212, 0.12);
+  --glow-violet: 0 4px 20px rgba(124, 58, 237, 0.12);
+}
+
+/* ==========================================================================
+   GLOBAL RESET & TYPOGRAPHY
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-midnight);
+  color: var(--text-main);
+  overflow-x: hidden;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hide {
+  display: none !important;
+}
+
+/* Background Particle Canvas */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+/* Ambient Floating Glow Circles */
+.ambient-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.32;
+  transition: all 1s ease;
+}
+.glow-1 {
+  top: -10%;
+  left: 20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--pri-blue), transparent 70%);
+  animation: floatOrb 18s ease-in-out infinite alternate;
+}
+.glow-2 {
+  bottom: 10%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--pri-violet), transparent 70%);
+  animation: floatOrb 22s ease-in-out infinite alternate-reverse;
+}
+.glow-3 {
+  top: 40%;
+  left: 60%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--pri-cyan), transparent 70%);
+  animation: floatOrb 15s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrb {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.08); }
+  100% { transform: translate(-30px, 40px) scale(0.95); }
+}
+
+/* ==========================================================================
+   APP SHELL LAYOUT
+   ========================================================================== */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg-card);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s ease;
+}
+
+.sidebar.collapsed {
+  width: var(--sidebar-w-collapsed);
+}
+
+.sidebar-header {
+  height: var(--topbar-h);
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--text-main);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--pri-electric), var(--pri-violet));
+  display: grid;
+  place-items: center;
+  box-shadow: var(--glow-blue);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.brand-icon svg {
+  width: 22px;
+  height: 22px;
+  stroke: #ffffff;
+  fill: none;
+}
+
+.brand-pulse {
+  position: absolute;
+  inset: -2px;
+  border-radius: 14px;
+  border: 1px solid var(--pri-cyan);
+  opacity: 0.6;
+  animation: pulseRadar 2.5s infinite;
+}
+
+@keyframes pulseRadar {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.2s ease;
+}
+.sidebar.collapsed .brand-text {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.brand-name {
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ffffff 40%, var(--pri-cyan-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+[data-theme="light"] .brand-name {
+  background: linear-gradient(135deg, #0f172a 40%, var(--pri-electric));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--pri-cyan);
+}
+
+.sidebar-toggle-btn {
+  background: var(--bg-card-light);
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.sidebar-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main);
+  border-color: var(--border-glow);
+}
+.sidebar.collapsed .sidebar-toggle-btn svg {
+  transform: rotate(180deg);
+}
+
+/* Sidebar Navigation */
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-sub);
+  padding: 10px 12px 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: opacity 0.2s;
+}
+.sidebar.collapsed .nav-section-title {
+  opacity: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: var(--transition);
+  position: relative;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.nav-item:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.05);
+  transform: translateX(3px);
+}
+
+.nav-item.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.3), rgba(139, 92, 246, 0.2));
+  border-color: var(--border-glow);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+
+.nav-item.active svg {
+  stroke: var(--pri-cyan-bright);
+}
+
+.nav-item-badge {
+  margin-left: auto;
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: var(--acc-rose);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+  transition: var(--transition);
+}
+
+.sidebar.collapsed .nav-item-text,
+.sidebar.collapsed .nav-item-badge {
+  display: none;
+}
+
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 12px 0;
+}
+
+/* Sidebar Footer */
+.sidebar-footer {
+  padding: 16px 12px;
+  border-top: 1px solid var(--border-glass);
+}
+
+.sys-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: var(--acc-emerald);
+  font-size: 0.75rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.status-dot-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--acc-emerald);
+  box-shadow: 0 0 8px var(--acc-emerald);
+  position: relative;
+  flex-shrink: 0;
+}
+.status-dot-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid var(--acc-emerald);
+  animation: pulseRing 2s infinite;
+}
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.sidebar.collapsed .sys-status-text {
+  display: none;
+}
+.sidebar.collapsed .sys-status-badge {
+  justify-content: center;
+  padding: 8px 0;
+}
+
+/* Mobile Backdrop */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 95;
+}
+.sidebar.mobile-open ~ .sidebar-backdrop {
+  display: block;
+}
+
+/* ==========================================================================
+   TOP NAVIGATION BAR
+   ========================================================================== */
+.main-wrapper {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sidebar.collapsed + .main-wrapper {
+  margin-left: var(--sidebar-w-collapsed);
+}
+
+.topbar {
+  height: var(--topbar-h);
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-glass);
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: var(--bg-card-light);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  place-items: center;
+  cursor: pointer;
+}
+
+.global-search-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 290px;
+}
+.global-search-trigger:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--border-glow);
+  color: var(--text-main);
+  box-shadow: var(--glow-blue);
+}
+
+.search-shortcut-kbd {
+  margin-left: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.theme-toggle-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+}
+
+.noti-btn-wrap {
+  position: relative;
+}
+
+.noti-toggle-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+.noti-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--border-glow);
+}
+
+.noti-badge-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--acc-rose);
+  box-shadow: 0 0 10px var(--acc-rose);
+}
+
+.active-plan-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(6, 182, 212, 0.2));
+  border: 1px solid var(--border-glow-violet);
+  color: var(--pri-violet-bright);
+  text-decoration: none;
+  transition: var(--transition);
+  cursor: pointer;
+}
+.active-plan-pill:hover {
+  box-shadow: var(--glow-violet);
+  transform: translateY(-2px);
+}
+
+/* User Profile Badge */
+.user-profile-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+.user-profile-badge:hover {
+  border-color: var(--border-glow);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.user-avatar-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pri-electric), var(--pri-cyan));
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.4);
+}
+
+.user-info-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.user-name-span {
+  font-weight: 700;
+  font-size: 0.84rem;
+}
+.user-role-span {
+  font-size: 0.68rem;
+  color: var(--pri-cyan);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   MAIN CONTENT & PAGE VIEWS
+   ========================================================================== */
+.main-content {
+  flex: 1;
+  padding: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.page-view {
+  display: none;
+  animation: pageFade 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.page-view.active {
+  display: block;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   FUTURISTIC UI COMPONENTS & CARDS
+   ========================================================================== */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+}
+
+.glass-card:hover {
+  border-color: var(--border-glow);
+  box-shadow: var(--glow-blue);
+  transform: translateY(-3px);
+}
+
+/* Buttons */
+.btn-futuristic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: var(--transition);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-futuristic::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transform: rotate(45deg) translateY(-100%);
+  transition: transform 0.6s ease;
+}
+.btn-futuristic:hover::after {
+  transform: rotate(45deg) translateY(100%);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--pri-electric), #1e40af);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+}
+.btn-primary:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-cyan {
+  background: linear-gradient(135deg, var(--pri-cyan), #0284c7);
+  color: #060913;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+}
+.btn-cyan:hover {
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-violet {
+  background: linear-gradient(135deg, var(--pri-violet), #6d28d9);
+  color: #ffffff;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+.btn-violet:hover {
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.6);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.82rem;
+  border-radius: var(--radius-sm);
+}
+
+/* Badges */
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+}
+
+.badge-status .status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.b-blue {
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  color: #60a5fa;
+}
+.b-blue .status-dot { background: #60a5fa; box-shadow: 0 0 8px #60a5fa; }
+
+.b-violet {
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  color: #c084fc;
+}
+.b-violet .status-dot { background: #c084fc; box-shadow: 0 0 8px #c084fc; }
+
+.b-cyan {
+  background: rgba(6, 182, 212, 0.15);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  color: #22d3ee;
+}
+.b-cyan .status-dot { background: #22d3ee; box-shadow: 0 0 8px #22d3ee; }
+
+.b-green {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+.b-green .status-dot { background: #34d399; box-shadow: 0 0 8px #34d399; }
+
+.b-red {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+.b-red .status-dot { background: #f87171; box-shadow: 0 0 8px #f87171; }
+
+.b-amber {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+}
+.b-amber .status-dot { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
+
+/* Form Controls */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.form-label {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.input-futuristic, .select-futuristic {
+  width: 100%;
+  padding: 12px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  transition: var(--transition);
+  outline: none;
+}
+.input-futuristic:focus, .select-futuristic:focus {
+  border-color: var(--pri-blue);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.25);
+}
+
+.select-futuristic option {
+  background: var(--bg-card-solid);
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   PAGE: HOME / LANDING
+   ========================================================================== */
+.hero-ai-banner {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.8) 0%, rgba(88, 28, 135, 0.6) 50%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.5), var(--glow-blue);
+  margin-bottom: 30px;
+}
+
+.hero-mesh-bg {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+
+.hero-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+}
+
+.hero-title-highlight {
+  background: linear-gradient(135deg, #ffffff 30%, var(--pri-cyan-bright));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+  font-size: 1.12rem;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.hero-actions-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Feature Grid */
+.features-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.feature-box {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  transition: var(--transition);
+  position: relative;
+}
+.feature-box:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-5px);
+  box-shadow: var(--glow-blue);
+}
+
+.feature-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+}
+.feat-icon-blue { background: rgba(59, 130, 246, 0.15); color: var(--pri-blue); }
+.feat-icon-cyan { background: rgba(6, 182, 212, 0.15); color: var(--pri-cyan); }
+.feat-icon-violet { background: rgba(139, 92, 246, 0.15); color: var(--pri-violet); }
+.feat-icon-emerald { background: rgba(16, 185, 129, 0.15); color: var(--acc-emerald); }
+
+.feature-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.feature-desc {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* Architecture Workflow Section */
+.workflow-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.pipeline-steps-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 28px 0;
+  position: relative;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.pipe-step-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  min-width: 140px;
+  position: relative;
+  z-index: 2;
+}
+
+.pipe-step-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-card-solid);
+  border: 2px solid var(--border-glass);
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font-weight: 700;
+  transition: var(--transition);
+}
+.pipe-step-node.active .pipe-step-circle {
+  border-color: var(--pri-cyan);
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--pri-cyan-bright);
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+}
+
+.pipe-connector-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--pri-blue), var(--pri-violet));
+  opacity: 0.4;
+  margin: 0 6px;
+  position: relative;
+  top: -14px;
+}
+
+/* ==========================================================================
+   PAGE: TRACK APPLICATION
+   ========================================================================== */
+.track-search-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  margin-bottom: 24px;
+  box-shadow: var(--glow-blue);
+}
+
+.track-input-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.sample-chips-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.sample-chip-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed var(--border-glow);
+  color: var(--pri-cyan);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.sample-chip-btn:hover {
+  background: rgba(6, 182, 212, 0.15);
+  border-color: var(--pri-cyan);
+  transform: translateY(-2px);
+  box-shadow: var(--glow-cyan);
+}
+
+/* Detailed Dossier Result View */
+.dossier-result-wrap {
+  animation: pageFade 0.4s ease;
+}
+
+.dossier-header-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.dossier-top-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dossier-id-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dossier-id-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.copy-id-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.copy-id-btn:hover {
+  color: var(--text-main);
+  border-color: var(--border-glow);
+}
+
+.dossier-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-glass);
+  border-bottom: 1px solid var(--border-glass);
+  margin-bottom: 20px;
+}
+
+.meta-item b {
+  display: block;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+}
+.meta-item span {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Progress Bar */
+.animated-progress-wrap {
+  margin-top: 14px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  height: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.progress-fill-bar {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pri-blue), var(--pri-cyan-bright));
+  box-shadow: 0 0 15px var(--pri-cyan);
+  transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.progress-fill-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: barShimmer 2s infinite;
+}
+@keyframes barShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Visual Progress Timeline (Futuristic) */
+.timeline-futuristic {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 24px 0 10px;
+  position: relative;
+}
+
+.tl-step-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  position: relative;
+  transition: var(--transition);
+}
+
+.tl-step-card.done {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.05);
+}
+.tl-step-card.cur {
+  border-color: var(--pri-cyan);
+  background: rgba(6, 182, 212, 0.08);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+}
+
+.tl-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-card-solid);
+  border: 2px solid var(--border-glass);
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.tl-step-card.done .tl-step-num {
+  background: var(--acc-emerald);
+  border-color: var(--acc-emerald);
+  color: #ffffff;
+}
+.tl-step-card.cur .tl-step-num {
+  background: var(--pri-cyan);
+  border-color: var(--pri-cyan);
+  color: #060913;
+  box-shadow: 0 0 10px var(--pri-cyan);
+}
+
+.tl-step-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  margin-bottom: 4px;
+}
+
+.tl-step-date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Two Column Dossier Breakdown */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.alert-box-futuristic {
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 14px;
+}
+.alert-box-futuristic.warn {
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: #fde68a;
+}
+.alert-box-futuristic.ok {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #a7f3d0;
+}
+.alert-box-futuristic.info {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #bfdbfe;
+}
+
+/* ==========================================================================
+   PAGE: DASHBOARD OVERVIEW & STATS
+   ========================================================================== */
+.stats-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-metric-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.stat-metric-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glow);
+  box-shadow: var(--glow-blue);
+}
+
+.stat-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+}
+
+.stat-num-animated {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 6px;
+}
+
+.stat-trend-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.trend-pill-up {
+  color: var(--acc-emerald);
+  background: rgba(16, 185, 129, 0.12);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.trend-pill-warn {
+  color: var(--acc-amber);
+  background: rgba(245, 158, 11, 0.12);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Applications Table / Cards in Dashboard */
+.app-card-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  margin-bottom: 14px;
+  transition: var(--transition);
+}
+.app-card-item:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+  background: var(--bg-card-hover);
+}
+
+/* ==========================================================================
+   PAGE: DOCUMENT CENTER (ADVANCED)
+   ========================================================================== */
+.drag-drop-zone {
+  border: 2px dashed var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: 40px 24px;
+  text-align: center;
+  background: rgba(59, 130, 246, 0.03);
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+  margin-bottom: 24px;
+}
+.drag-drop-zone.dragover {
+  border-color: var(--pri-cyan);
+  background: rgba(6, 182, 212, 0.1);
+  box-shadow: var(--glow-cyan);
+}
+
+.upload-icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.15);
+  display: grid;
+  place-items: center;
+  color: var(--pri-cyan);
+  margin: 0 auto 16px;
+}
+
+.docs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.doc-item-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: var(--transition);
+}
+.doc-item-card:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-3px);
+}
+
+.doc-file-type-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Upload Progress Simulator Animation */
+.upload-sim-progress {
+  display: none;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 16px 0;
+}
+.upload-sim-progress.active {
+  display: block;
+}
+
+/* ==========================================================================
+   PAGE: NOTIFICATION CENTER
+   ========================================================================== */
+.noti-filters-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.noti-filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.noti-filter-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.noti-filter-btn.active, .noti-filter-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: var(--pri-blue);
+  color: #ffffff;
+}
+
+.noti-item-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+  transition: var(--transition);
+}
+.noti-item-card.unread {
+  border-left: 4px solid var(--pri-cyan);
+  background: rgba(6, 182, 212, 0.04);
+}
+.noti-item-card:hover {
+  transform: translateX(4px);
+  border-color: var(--border-glow);
+}
+
+/* ==========================================================================
+   PAGE: SUBSCRIPTION & DEMO PAYMENT MODAL
+   ========================================================================== */
+.billing-toggle-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 28px 0 36px;
+}
+
+.billing-switch-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  border-radius: 999px;
+  padding: 4px;
+  display: flex;
+  gap: 4px;
+}
+
+.switch-pill {
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+.switch-pill.active {
+  background: var(--pri-electric);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+}
+
+.save-badge {
+  background: var(--acc-emerald);
+  color: #060913;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.pricing-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.plan-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: var(--transition);
+}
+.plan-card:hover {
+  transform: translateY(-6px);
+}
+
+.plan-card.highlighted {
+  border: 2px solid var(--pri-violet);
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.12) 0%, rgba(13, 21, 46, 0.8) 100%);
+  box-shadow: 0 0 35px rgba(139, 92, 246, 0.25);
+}
+
+.popular-badge-ribbon {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--pri-violet), var(--pri-cyan));
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 16px;
+  border-radius: 999px;
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+}
+
+.plan-price-large {
+  font-size: 2.8rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 16px 0 6px;
+}
+.plan-price-large small {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.plan-features-list {
+  list-style: none;
+  margin: 24px 0 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.plan-features-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.plan-features-list li svg {
+  color: var(--acc-emerald);
+  flex-shrink: 0;
+}
+
+/* Feature Comparison Table */
+.comparison-table-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+  margin-top: 30px;
+  overflow-x: auto;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.comparison-table th, .comparison-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-glass);
+}
+.comparison-table th {
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Modal Overlay & Demonstration Checkout */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 18, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 200;
+  display: none;
+  place-items: center;
+  padding: 20px;
+  animation: pageFade 0.25s ease;
+}
+.modal-overlay.active {
+  display: grid;
+}
+
+.modal-checkout-card {
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  max-width: 620px;
+  width: 100%;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), var(--glow-blue);
+  position: relative;
+  overflow: hidden;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  transition: var(--transition);
+}
+.modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.modal-body {
+  padding: 24px 28px;
+  overflow-y: auto;
+}
+
+/* Payment Methods Grid */
+.payment-methods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.pay-method-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.pay-method-card.selected, .pay-method-card:hover {
+  border-color: var(--pri-cyan);
+  background: rgba(6, 182, 212, 0.12);
+  box-shadow: var(--glow-cyan);
+}
+
+.pay-brand-logo {
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: -0.02em;
+}
+
+/* Dynamic QR Code Demo */
+.qr-demo-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-md);
+  margin-top: 14px;
+}
+
+.qr-laser-box {
+  width: 170px;
+  height: 170px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 10px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+.laser-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ef4444, #ff0055, transparent);
+  box-shadow: 0 0 10px #ff0055;
+  animation: laserSweep 2s ease-in-out infinite;
+}
+@keyframes laserSweep {
+  0% { top: 5%; }
+  50% { top: 90%; }
+  100% { top: 5%; }
+}
+
+/* Confetti Canvas for Payment Success */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ==========================================================================
+   PAGE: ANALYTICS & INTELLIGENCE
+   ========================================================================== */
+.analytics-chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.chart-title-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+/* Donut Chart SVG Container */
+.donut-chart-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.donut-svg {
+  width: 180px;
+  height: 180px;
+  transform: rotate(-90deg);
+}
+.donut-circle {
+  fill: transparent;
+  stroke-width: 24;
+  transition: stroke-dasharray 0.8s ease;
+}
+
+/* Horizontal Glowing Bars */
+.glowing-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.g-bar-label {
+  width: 140px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.g-bar-track {
+  flex: 1;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.g-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.8s ease;
+}
+
+/* ==========================================================================
+   PAGE: LOGIN & AUTH
+   ========================================================================== */
+.login-centered-wrap {
+  max-width: 480px;
+  margin: 40px auto;
+}
+
+.login-glass-box {
+  background: var(--bg-card);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: var(--glow-blue);
+  position: relative;
+}
+
+.login-tabs-row {
+  display: flex;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  margin: 20px 0 24px;
+}
+
+.login-tab-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.login-tab-btn.active {
+  background: var(--pri-electric);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+}
+
+.pw-input-wrap {
+  position: relative;
+}
+.pw-toggle-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   PAGE: HELP & AI ASSISTANT SIMULATOR
+   ========================================================================== */
+.ai-assistant-simulator-card {
+  background: linear-gradient(135deg, rgba(13, 21, 46, 0.9), rgba(30, 27, 75, 0.8));
+  border: 1px solid var(--border-glow-violet);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  margin-top: 24px;
+}
+
+.ai-chat-bubble {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 14px 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION ENGINE
+   ========================================================================== */
+#toast-container {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-msg-card {
+  pointer-events: auto;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), var(--glow-blue);
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  animation: toastSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  min-width: 280px;
+}
+@keyframes toastSlideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ==========================================================================
+   SPLASH LOADING SCREEN
+   ========================================================================== */
+#splash-loading {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-midnight);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease;
+}
+
+.splash-spinner-radar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 2px solid rgba(59, 130, 246, 0.2);
+  border-top-color: var(--pri-cyan);
+  border-right-color: var(--pri-violet);
+  animation: spinRadar 1s linear infinite;
+  margin-bottom: 20px;
+}
+@keyframes spinRadar {
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .two-col-grid { grid-template-columns: 1fr; }
+  .timeline-futuristic { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 260px !important;
+  }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+  .main-wrapper {
+    margin-left: 0 !important;
+  }
+  .mobile-menu-btn {
+    display: grid;
+  }
+  .global-search-trigger {
+    width: 180px;
+  }
+  .search-shortcut-kbd {
+    display: none;
+  }
+  .topbar {
+    padding: 0 16px;
+  }
+  .main-content {
+    padding: 16px;
+  }
+  .track-input-row {
+    grid-template-columns: 1fr;
+  }
+  .timeline-futuristic {
+    grid-template-columns: 1fr;
+  }
+  .hero-ai-banner {
+    padding: 28px 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Animated Canvas Background -->
+<canvas id="bg-canvas" width="1128" height="537"></canvas>
+
+<!-- Ambient Glowing Orbs -->
+<div class="ambient-glow glow-1"></div>
+<div class="ambient-glow glow-2"></div>
+<div class="ambient-glow glow-3"></div>
+
+<!-- Initial Splash Loading Screen -->
+
+
+<!-- Main App Shell -->
+<div class="app-container">
+
+  <!-- Futuristic Collapsible Sidebar -->
+  <aside class="sidebar" id="app-sidebar">
+    <div class="sidebar-header">
+      <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#home" class="brand">
+        <div class="brand-icon">
+          <div class="brand-pulse"></div>
+          <svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SmartTrack</span>
+          <span class="brand-tag">Autonomous AI 2.0</span>
+        </div>
+      </a>
+      <button class="sidebar-toggle-btn" id="sidebar-collapse-btn" title="Toggle Sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-title">Navigation</div>
+      <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#home" class="nav-item" data-page="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span class="nav-item-text">Home &amp; Overview</span>
+      </a>
+      <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#track" class="nav-item" data-page="track">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <span class="nav-item-text">Live Tracking</span>
+      </a>
+      <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#dashboard" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect></svg>
+        <span class="nav-item-text">Dashboard Overview</span>
+      </a>
+      <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#upload" class="nav-item" data-page="upload" id="nav-upload">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+        <span class="nav-item-text">Document Center</span>
+      </a>
+      <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#notifications" class="nav-item" data-page="notifications">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        <span class="nav-item-text">Notifications</span>
+        <span class="nav-item-badge" id="sidebar-noti-count" style="display: inline-block;">3</span>
+      </a>
+      <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#search" class="nav-item" data-page="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        <span class="nav-item-text">Global Directory</span>
+      </a>
+
+      <div class="nav-section-title">Enterprise</div>
+      <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#subscription" class="nav-item" data-page="subscription">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+        <span class="nav-item-text">Subscriptions &amp; Plans</span>
+      </a>
+      <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#analytics" class="nav-item" data-page="analytics" id="nav-analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span class="nav-item-text">AI Analytics</span>
+      </a>
+      <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#help" class="nav-item" data-page="help">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <span class="nav-item-text">Help &amp; AI Assist</span>
+      </a>
+      <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#login" class="nav-item" data-page="login" id="nav-auth">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+        <span class="nav-item-text" id="auth-label">Sign Out</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sys-status-badge">
+        <div class="status-dot-pulse"></div>
+        <span class="sys-status-text">AI Engine: Online (14ms)</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Backdrop -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <!-- Main View Area -->
+  <div class="main-wrapper">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="global-search-trigger" id="global-search-box" onclick="location.hash='#search'">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <span>Search dossiers, docs...</span>
+          <span class="search-shortcut-kbd">Ctrl+K</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <!-- Active Plan Badge -->
+        <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#subscription" class="active-plan-pill" id="topbar-plan-pill">
+          <span>💎</span>
+          <span id="topbar-plan-name">Free Trial Active</span>
+        </a>
+
+        <!-- Notifications Bell -->
+        <div class="noti-btn-wrap">
+          <button class="noti-toggle-btn" onclick="location.hash='#notifications'" title="View Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <div class="noti-badge-dot" id="topbar-noti-dot" style="display: block;"></div>
+          </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="theme-toggle-btn" id="theme-toggle-btn" title="Toggle Theme: Midnight / Cyber / Light">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="theme-icon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+
+        <!-- User Profile Avatar Pill -->
+        <div class="user-profile-badge" id="topbar-user-badge" onclick="location.hash='#login'">
+          <div class="user-avatar-circle" id="user-avatar-text">D</div>
+          <div class="user-info-text">
+            <span class="user-name-span" id="user-display-name">Demo Student</span>
+            <span class="user-role-span" id="user-display-role">Student</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Main Content Pages -->
+    <main class="main-content">
+
+      <!-- PAGE 1: HOME / LANDING -->
+      <section class="page-view" id="home">
+        <div class="hero-ai-banner">
+          <div class="hero-mesh-bg"></div>
+          <div class="hero-content">
+            <div class="hero-tag-pill">
+              <span>⚡</span> Next-Gen Autonomous Tracking Intelligence
+            </div>
+            <h1 class="hero-title">
+              Don’t just see a status. <br>
+              <span class="hero-title-highlight">Know what happens next.</span>
+            </h1>
+            <p class="hero-subtitle">
+              SmartTrack AI converts bureaucratic labels like “Pending” into predictive timelines, automated document diagnostics, and instant next-step guidance for scholarships, admissions, certificates, jobs, and licenses.
+            </p>
+            <div class="hero-actions-row">
+              <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#track" class="btn-futuristic btn-cyan">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                Track Live Application
+              </a>
+              <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#subscription" class="btn-futuristic btn-violet">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                Explore Pro Plans
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Key Feature Cards -->
+        <div class="features-grid-4">
+          <div class="feature-box">
+            <div class="feature-icon-wrap feat-icon-blue">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            </div>
+            <h3 class="feature-title">Plain-English AI Status</h3>
+            <p class="feature-desc">Every phase is translated into clear human sentences, including verified backlog diagnostics and delay explanations.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-wrap feat-icon-cyan">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+            </div>
+            <h3 class="feature-title">Document OCR Audits</h3>
+            <p class="feature-desc">Identifies exactly which uploaded page is blurry, expired, or missing before human officers issue a formal rejection.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-wrap feat-icon-violet">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            </div>
+            <h3 class="feature-title">Next-Step Guidance</h3>
+            <p class="feature-desc">Actionable recommendations that tell you precisely whether to wait, re-upload, or visit the office with originals.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-wrap feat-icon-emerald">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            </div>
+            <h3 class="feature-title">Proactive Alert Feed</h3>
+            <p class="feature-desc">Real-time alerts with one-click resolution links so you never miss a document correction deadline.</p>
+          </div>
+        </div>
+
+        <!-- Project Pipeline Workflow -->
+        <div class="workflow-section">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h2 style="font-size:1.3rem; font-weight:800; margin-bottom:4px;">Autonomous Application Lifecycle</h2>
+              <p style="color:var(--text-muted); font-size:0.88rem;">Intelligent multi-stage pipeline from submission to final decision.</p>
+            </div>
+            <span class="badge-status b-cyan"><span class="status-dot"></span> End-to-End Orchestration</span>
+          </div>
+
+          <div class="pipeline-steps-wrap">
+            <div class="pipe-step-node active">
+              <div class="pipe-step-circle">1</div>
+              <b style="font-size:0.85rem;">Input &amp; Intake</b>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Application Number</span>
+            </div>
+            <div class="pipe-connector-line"></div>
+            <div class="pipe-step-node active">
+              <div class="pipe-step-circle">2</div>
+              <b style="font-size:0.85rem;">Doc OCR Verification</b>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Integrity Audit</span>
+            </div>
+            <div class="pipe-connector-line"></div>
+            <div class="pipe-step-node active">
+              <div class="pipe-step-circle">3</div>
+              <b style="font-size:0.85rem;">Officer Review</b>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Panel Evaluation</span>
+            </div>
+            <div class="pipe-connector-line"></div>
+            <div class="pipe-step-node active">
+              <div class="pipe-step-circle">4</div>
+              <b style="font-size:0.85rem;">AI Status Synthesis</b>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Plain English Output</span>
+            </div>
+            <div class="pipe-connector-line"></div>
+            <div class="pipe-step-node active">
+              <div class="pipe-step-circle">5</div>
+              <b style="font-size:0.85rem;">Final Decision</b>
+              <span style="font-size:0.75rem; color:var(--text-muted);">Approved / Action</span>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-glass); padding-top:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <p style="color:var(--text-sub); font-size:0.82rem; margin:0;">
+              🎓 <b>B.Tech Data Science project</b> by <b>Shaik Tashif</b>, Vignan University. Prototype demonstrated with simulated records.
+            </p>
+            <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#track" class="btn-futuristic btn-ghost btn-sm">Try Sample Dossiers →</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: APPLICATION TRACKING -->
+      <section class="page-view" id="track">
+        <div class="track-search-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h2 style="font-size:1.4rem; font-weight:800; letter-spacing:-0.02em;">Live Application Tracker</h2>
+              <p style="color:var(--text-muted); font-size:0.88rem;">Query any institutional application number for full stage breakdown &amp; diagnostic audit.</p>
+            </div>
+            <span class="badge-status b-blue"><span class="status-dot"></span> Live Registry Connected</span>
+          </div>
+
+          <div class="track-input-row">
+            <div>
+              <label class="form-label" for="appno">Application Number</label>
+              <input class="input-futuristic" id="appno" placeholder="e.g. SCH-2026-1001" autocomplete="off">
+            </div>
+            <div>
+              <label class="form-label" for="apptype">Application Category</label>
+              <select class="select-futuristic" id="apptype">
+                <option value="Scholarship">Scholarship</option>
+                <option value="Certificate">Certificate</option>
+                <option value="Admission">Admission</option>
+                <option value="Job">Job Application</option>
+                <option value="License">License &amp; Permit</option>
+              </select>
+            </div>
+            <div>
+              <button class="btn-futuristic btn-primary" id="btn-track-go" style="width:100%;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                Track Dossier
+              </button>
+            </div>
+          </div>
+
+          <div class="sample-chips-row">
+            <span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">Sample Dossiers:</span>
+            <button class="sample-chip-btn" data-id="SCH-2026-1001">SCH-2026-1001 (Scholarship)</button>
+            <button class="sample-chip-btn" data-id="CER-2026-2002">CER-2026-2002 (Action Required)</button>
+            <button class="sample-chip-btn" data-id="ADM-2026-3003">ADM-2026-3003 (Approved)</button>
+            <button class="sample-chip-btn" data-id="JOB-2026-4004">JOB-2026-4004 (Under Review)</button>
+            <button class="sample-chip-btn" data-id="LIC-2026-5005">LIC-2026-5005 (Rejected)</button>
+          </div>
+        </div>
+
+        <!-- Error Notification Banner -->
+        <div id="track-err-banner" class="alert-box-futuristic warn" style="display: none; margin-bottom: 20px;" role="alert">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <div id="track-err-text">Please enter an application number.</div>
+        </div>
+
+        <!-- Tracking Dossier Detailed View Container -->
+        <div id="dossier-result-view" style="display: block;">
+    <div class="dossier-header-card">
+      <div class="dossier-top-flex">
+        <div class="dossier-id-group">
+          <span class="dossier-id-title">SCH-2026-1001</span>
+          <button class="copy-id-btn" type="button" title="Copy ID" onclick="copyToClipboard('SCH-2026-1001')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <span style="color:var(--text-muted); font-size:1rem;">• Scholarship • Ananya R.</span>
+        </div>
+        <span class="badge-status b-violet">
+          <span class="status-dot"></span>
+          Document Verification
+        </span>
+      </div>
+
+      <div class="dossier-meta-grid">
+        <div class="meta-item">
+          <b>Submission Timestamp</b>
+          <span>12 Sep 2026</span>
+        </div>
+        <div class="meta-item">
+          <b>Current Phase</b>
+          <span>Document Verification</span>
+        </div>
+        <div class="meta-item">
+          <b>Action Required?</b>
+          <span style="color:var(--acc-emerald);">No Action Needed ✓</span>
+        </div>
+        <div class="meta-item">
+          <b>AI Confidence Score</b>
+          <span style="color:var(--pri-cyan);">99.4% Validated</span>
+        </div>
+      </div>
+
+      <div class="animated-progress-wrap">
+        <div class="progress-header">
+          <span>Overall Verification Progress</span>
+          <span style="color:var(--pri-cyan);">25% Complete</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill-bar" style="width:25%;"></div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-futuristic">
+        
+      <div class="tl-step-card done">
+        <div class="tl-step-num">✓</div>
+        <div class="tl-step-title">Submitted</div>
+        <div class="tl-step-date">12 Sep 2026</div>
+      </div>
+    
+      <div class="tl-step-card cur">
+        <div class="tl-step-num">2</div>
+        <div class="tl-step-title">Document Verification</div>
+        <div class="tl-step-date">In Progress</div>
+      </div>
+    
+      <div class="tl-step-card ">
+        <div class="tl-step-num">3</div>
+        <div class="tl-step-title">Under Review</div>
+        <div class="tl-step-date">Upcoming</div>
+      </div>
+    
+      <div class="tl-step-card ">
+        <div class="tl-step-num">4</div>
+        <div class="tl-step-title">Final Decision</div>
+        <div class="tl-step-date">Upcoming</div>
+      </div>
+    
+      </div>
+    </div>
+
+    <!-- Explanations and Next Steps Grid -->
+    <div class="two-col-grid">
+      <div class="glass-card">
+        <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:10px;">💬 AI Status Explanation</h3>
+        <p style="color:var(--text-main); font-size:0.95rem; line-height:1.6;">Your application and documents were received. An officer is now checking your income certificate.</p>
+        
+    <div class="alert-box-futuristic warn" style="margin-top:14px;">
+      <div>
+        <b style="color:#ffffff;">Diagnostic Delay Analysis:</b><br>
+        Verification is taking longer than usual because many scholarship applications arrived this month.
+      </div>
+    </div>
+  
+      </div>
+
+      <div class="glass-card">
+        <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:10px;">🧭 What Happens Next?</h3>
+        <div class="alert-box-futuristic ok">
+          <div>
+            <b>No action required at present.</b>
+          </div>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-top:12px; line-height:1.6;">After verification, your application moves to officer review. Please wait and watch for a notification. No completion date is guaranteed.</p>
+      </div>
+    </div>
+
+    
+      <div class="glass-card" style="margin-top:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 style="font-size:1.15rem; font-weight:800;">📄 Document Verification Audit</h3>
+          <span class="badge-status b-green"><span class="status-dot"></span> All Files Validated</span>
+        </div>
+        <div class="alert-box-futuristic ok">
+          <div>
+            <b>✅ Clean Verification Record</b><br>
+            All submitted files meet quality, resolution, and authenticity guidelines.
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="toggleReqDocs()">View Checklist for Scholarship</button>
+          <div id="req-docs-panel" class="hide" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-glass);">
+            <b>Standard required documents:</b>
+            <ul style="padding-left:20px; margin-top:8px; color:var(--text-muted); font-size:0.9rem;">
+              <li>Income certificate</li><li>Marks memo</li><li>Aadhaar copy</li><li>Bank passbook</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    
+  </div>
+      </section>
+
+      <!-- PAGE 3: DASHBOARD OVERVIEW -->
+      <section class="page-view active" id="dashboard">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:14px;">
+          <div>
+            <h2 id="dash-welcome-title" style="font-size:1.6rem; font-weight:800; letter-spacing:-0.02em;">Welcome Back, Demo Student</h2>
+            <p style="color:var(--text-muted); font-size:0.88rem;">Real-time status overview of active applications and pending verifications.</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#track" class="btn-futuristic btn-cyan btn-sm">+ Track New Dossier</a>
+            <a href="file:///C:/Users/sufeyaan/.gemini/antigravity/scratch/SmartTrack_with_Subscriptions.html#upload" class="btn-futuristic btn-ghost btn-sm">Document Center</a>
+          </div>
+        </div>
+
+        <!-- 4 Animated Statistic Cards -->
+        <div class="stats-grid-4" id="dash-stats-grid">
+      <div class="stat-metric-card">
+        <div class="stat-icon-wrap" style="background:rgba(255,255,255,0.05); color:var(--pri-blue);">
+          <span style="font-size:1.6rem;">📁</span>
+        </div>
+        <div style="color:var(--text-muted); font-size:0.85rem; font-weight:600;">Total Applications</div>
+        <div class="stat-num-animated" id="stat-count-0">4</div>
+        <div class="stat-trend-row">
+          <span class="trend-pill-up">+12% this month</span>
+        </div>
+      </div>
+    
+      <div class="stat-metric-card">
+        <div class="stat-icon-wrap" style="background:rgba(255,255,255,0.05); color:var(--pri-cyan);">
+          <span style="font-size:1.6rem;">⏳</span>
+        </div>
+        <div style="color:var(--text-muted); font-size:0.85rem; font-weight:600;">In Progress</div>
+        <div class="stat-num-animated" id="stat-count-1">3</div>
+        <div class="stat-trend-row">
+          <span class="trend-pill-up">Active processing</span>
+        </div>
+      </div>
+    
+      <div class="stat-metric-card">
+        <div class="stat-icon-wrap" style="background:rgba(255,255,255,0.05); color:var(--acc-emerald);">
+          <span style="font-size:1.6rem;">🏆</span>
+        </div>
+        <div style="color:var(--text-muted); font-size:0.85rem; font-weight:600;">Approved Dossiers</div>
+        <div class="stat-num-animated" id="stat-count-2">1</div>
+        <div class="stat-trend-row">
+          <span class="trend-pill-up">96.4% success rate</span>
+        </div>
+      </div>
+    
+      <div class="stat-metric-card">
+        <div class="stat-icon-wrap" style="background:rgba(255,255,255,0.05); color:var(--acc-amber);">
+          <span style="font-size:1.6rem;">⚠️</span>
+        </div>
+        <div style="color:var(--text-muted); font-size:0.85rem; font-weight:600;">Action Required</div>
+        <div class="stat-num-animated" id="stat-count-3">1</div>
+        <div class="stat-trend-row">
+          <span class="trend-pill-warn">1 flagged files</span>
+        </div>
+      </div>
+    </div>
+
+        <!-- My Applications Table / Cards -->
+        <div class="glass-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+            <h3 style="font-size:1.15rem; font-weight:700;">Monitored Applications</h3>
+            <span style="color:var(--text-muted); font-size:0.82rem;" id="dash-apps-count">4 Applications Monitored</span>
+          </div>
+          <div id="dash-applications-list">
+        <div class="app-card-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+            <div>
+              <b style="font-size:1.1rem; font-family:'JetBrains Mono', monospace;">SCH-2026-1001</b>
+              <span style="color:var(--text-muted); font-size:0.85rem; margin-left:8px;">• Scholarship • Submitted 12 Sep 2026</span>
+            </div>
+            <span class="badge-status b-violet"><span class="status-dot"></span> Document Verification</span>
+          </div>
+          <div class="animated-progress-wrap" style="margin-bottom:14px;">
+            <div class="progress-track">
+              <div class="progress-fill-bar" style="width:25%;"></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="trackFromExternal('SCH-2026-1001')">Track Dossier →</button>
+            
+          </div>
+        </div>
+      
+        <div class="app-card-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+            <div>
+              <b style="font-size:1.1rem; font-family:'JetBrains Mono', monospace;">CER-2026-2002</b>
+              <span style="color:var(--text-muted); font-size:0.85rem; margin-left:8px;">• Certificate • Submitted 05 Oct 2026</span>
+            </div>
+            <span class="badge-status b-violet"><span class="status-dot"></span> Document Verification</span>
+          </div>
+          <div class="animated-progress-wrap" style="margin-bottom:14px;">
+            <div class="progress-track">
+              <div class="progress-fill-bar" style="width:25%;"></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="trackFromExternal('CER-2026-2002')">Track Dossier →</button>
+            <button class="btn-futuristic btn-cyan btn-sm" type="button" onclick="openDocCenterWithApp('CER-2026-2002')">Upload Correction ⚠️</button>
+          </div>
+        </div>
+      
+        <div class="app-card-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+            <div>
+              <b style="font-size:1.1rem; font-family:'JetBrains Mono', monospace;">ADM-2026-3003</b>
+              <span style="color:var(--text-muted); font-size:0.85rem; margin-left:8px;">• Admission • Submitted 18 Aug 2026</span>
+            </div>
+            <span class="badge-status b-green"><span class="status-dot"></span> Approved</span>
+          </div>
+          <div class="animated-progress-wrap" style="margin-bottom:14px;">
+            <div class="progress-track">
+              <div class="progress-fill-bar" style="width:100%;"></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="trackFromExternal('ADM-2026-3003')">Track Dossier →</button>
+            
+          </div>
+        </div>
+      
+        <div class="app-card-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+            <div>
+              <b style="font-size:1.1rem; font-family:'JetBrains Mono', monospace;">SCH-2026-1006</b>
+              <span style="color:var(--text-muted); font-size:0.85rem; margin-left:8px;">• Scholarship • Submitted 24 Oct 2026</span>
+            </div>
+            <span class="badge-status b-blue"><span class="status-dot"></span> Submitted</span>
+          </div>
+          <div class="animated-progress-wrap" style="margin-bottom:14px;">
+            <div class="progress-track">
+              <div class="progress-fill-bar" style="width:0%;"></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="trackFromExternal('SCH-2026-1006')">Track Dossier →</button>
+            
+          </div>
+        </div>
+      </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: DOCUMENT CENTER & OCR -->
+      <section class="page-view" id="upload">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:14px;">
+          <div>
+            <h2 style="font-size:1.6rem; font-weight:800; letter-spacing:-0.02em;">Document Intelligence Center</h2>
+            <p style="color:var(--text-muted); font-size:0.88rem;">Manage, audit, and replace flagged application verification files with automated OCR pre-check.</p>
+          </div>
+          <span class="badge-status b-violet"><span class="status-dot"></span> Client-Side Safe Sandbox</span>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <div class="drag-drop-zone" id="file-drop-area">
+          <input type="file" id="global-file-input" style="display:none;" accept=".pdf,.jpg,.jpeg,.png">
+          <div class="upload-icon-circle">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          </div>
+          <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:6px;">Drag &amp; Drop verification files here</h3>
+          <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:14px;">Supported Formats: PDF, JPG, PNG • Max File Size: 2.0 MB</p>
+          <button class="btn-futuristic btn-primary btn-sm" type="button" onclick="document.getElementById('global-file-input').click()">Browse Local Files</button>
+        </div>
+
+        <!-- Simulated Upload Progress Bar -->
+        <div class="upload-sim-progress" id="upload-progress-box">
+          <div style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.85rem; font-weight:700;">
+            <span id="upload-status-text">Uploading &amp; performing OCR inspection...</span>
+            <span id="upload-pct-text">45%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill-bar" id="upload-fill-bar" style="width:45%;"></div>
+          </div>
+        </div>
+
+        <!-- Document Form & Correction Cards -->
+        <div id="upload-cards-container">
+    <div class="glass-card" style="margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <label class="form-label" for="upload-app-select">Select Application Requiring Corrections:</label>
+          <select class="select-futuristic" id="upload-app-select" style="min-width:240px;">
+            
+              <option value="CER-2026-2002" selected="">CER-2026-2002 (Certificate • 2 flagged)</option>
+            
+          </select>
+        </div>
+        <span class="badge-status b-amber"><span class="status-dot"></span> Action Required</span>
+      </div>
+    </div>
+
+    <div class="docs-grid">
+      
+        <div class="doc-item-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span class="doc-file-type-pill">PDF / JPG</span>
+              <span class="badge-status b-amber" style="font-size:0.75rem;"><span class="status-dot"></span> Replace Required</span>
+            </div>
+            <h4 style="font-size:1.05rem; font-weight:800; margin-bottom:8px;">Proof of address</h4>
+            <div class="alert-box-futuristic warn" style="margin-bottom:14px; font-size:0.85rem;">
+              <div>
+                <b>Flagged Cause:</b> Uploaded image is blurry and the address is unreadable.<br>
+                <b>Remedy:</b> Upload a clear scan or photo (PDF or JPG, under 2 MB).
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="doc-file-input-0">Upload replacement scan:</label>
+            <input type="file" class="input-futuristic" id="doc-file-input-0" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+        </div>
+      
+        <div class="doc-item-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span class="doc-file-type-pill">PDF / JPG</span>
+              <span class="badge-status b-amber" style="font-size:0.75rem;"><span class="status-dot"></span> Replace Required</span>
+            </div>
+            <h4 style="font-size:1.05rem; font-weight:800; margin-bottom:8px;">Birth certificate</h4>
+            <div class="alert-box-futuristic warn" style="margin-bottom:14px; font-size:0.85rem;">
+              <div>
+                <b>Flagged Cause:</b> Not uploaded.<br>
+                <b>Remedy:</b> Upload a copy of your birth certificate.
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="doc-file-input-1">Upload replacement scan:</label>
+            <input type="file" class="input-futuristic" id="doc-file-input-1" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+        </div>
+      
+    </div>
+
+    <div id="upload-err-box" class="alert-box-futuristic warn" style="display:none; margin-top:20px;">
+      <span id="upload-err-text"></span>
+    </div>
+
+    <div style="margin-top:24px;">
+      <button class="btn-futuristic btn-primary" id="btn-submit-corrections" type="button" onclick="submitDocCorrections()">
+        📤 Submit All Corrected Documents for AI Re-Verification
+      </button>
+    </div>
+  </div>
+      </section>
+
+      <!-- PAGE 5: NOTIFICATION CENTER -->
+      <section class="page-view" id="notifications">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:14px;">
+          <div>
+            <h2 style="font-size:1.6rem; font-weight:800; letter-spacing:-0.02em;">Notification Center</h2>
+            <p style="color:var(--text-muted); font-size:0.88rem;">Automated real-time status alerts, document audit flags, and institutional updates.</p>
+          </div>
+          <button class="btn-futuristic btn-ghost btn-sm" id="btn-mark-all-read">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Mark All as Read
+          </button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="noti-filters-bar">
+          <div class="noti-filter-pills" id="noti-filter-group">
+            <button class="noti-filter-btn active" data-cat="all">All Alerts</button>
+            <button class="noti-filter-btn" data-cat="Status Updates">Status Updates</button>
+            <button class="noti-filter-btn" data-cat="Documents">Documents</button>
+            <button class="noti-filter-btn" data-cat="Important Alerts">Important Alerts</button>
+            <button class="noti-filter-btn" data-cat="Approval Updates">Approval Updates</button>
+            <button class="noti-filter-btn" data-cat="unread">Unread Only</button>
+          </div>
+        </div>
+
+        <!-- Notifications List -->
+        <div id="notifications-list-container">
+      <div class="noti-item-card unread">
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <span class="badge-status b-amber"><span class="status-dot"></span> Document correction required</span>
+            <b style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; cursor:pointer; color:var(--pri-cyan);" onclick="trackFromExternal('CER-2026-2002')">CER-2026-2002</b>
+            <span style="color:var(--text-sub); font-size:0.78rem;">• 08 Oct 2026</span>
+          </div>
+          <p style="color:var(--text-main); font-size:0.92rem; margin:0; line-height:1.5;">Proof of address is unreadable and the birth certificate is missing. Please upload corrected copies.</p>
+        </div>
+        <div>
+          <button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="markNotificationRead(0)">Mark Read</button>
+        </div>
+      </div>
+    
+      <div class="noti-item-card unread">
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <span class="badge-status b-violet"><span class="status-dot"></span> Status change: Verification</span>
+            <b style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; cursor:pointer; color:var(--pri-cyan);" onclick="trackFromExternal('SCH-2026-1001')">SCH-2026-1001</b>
+            <span style="color:var(--text-sub); font-size:0.78rem;">• 13 Sep 2026</span>
+          </div>
+          <p style="color:var(--text-main); font-size:0.92rem; margin:0; line-height:1.5;">Your application moved to Document Verification stage.</p>
+        </div>
+        <div>
+          <button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="markNotificationRead(1)">Mark Read</button>
+        </div>
+      </div>
+    
+      <div class="noti-item-card unread">
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <span class="badge-status b-green"><span class="status-dot"></span> Decision: Approved</span>
+            <b style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; cursor:pointer; color:var(--pri-cyan);" onclick="trackFromExternal('ADM-2026-3003')">ADM-2026-3003</b>
+            <span style="color:var(--text-sub); font-size:0.78rem;">• 09 Sep 2026</span>
+          </div>
+          <p style="color:var(--text-main); font-size:0.92rem; margin:0; line-height:1.5;">Congratulations! Your admission application has been approved.</p>
+        </div>
+        <div>
+          <button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="markNotificationRead(2)">Mark Read</button>
+        </div>
+      </div>
+    
+      <div class="noti-item-card ">
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <span class="badge-status b-cyan"><span class="status-dot"></span> Status change: Review</span>
+            <b style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; cursor:pointer; color:var(--pri-cyan);" onclick="trackFromExternal('ADM-2026-3003')">ADM-2026-3003</b>
+            <span style="color:var(--text-sub); font-size:0.78rem;">• 01 Sep 2026</span>
+          </div>
+          <p style="color:var(--text-main); font-size:0.92rem; margin:0; line-height:1.5;">Your application moved to Under Review panel.</p>
+        </div>
+        <div>
+          <span style="font-size:0.75rem; color:var(--text-sub);">Read</span>
+        </div>
+      </div>
+    
+      <div class="noti-item-card ">
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <span class="badge-status b-red"><span class="status-dot"></span> Notice: Decision Finalized</span>
+            <b style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; cursor:pointer; color:var(--pri-cyan);" onclick="trackFromExternal('LIC-2026-5005')">LIC-2026-5005</b>
+            <span style="color:var(--text-sub); font-size:0.78rem;">• 20 Sep 2026</span>
+          </div>
+          <p style="color:var(--text-main); font-size:0.92rem; margin:0; line-height:1.5;">License application decision rejected due to expired medical certificate.</p>
+        </div>
+        <div>
+          <span style="font-size:0.75rem; color:var(--text-sub);">Read</span>
+        </div>
+      </div>
+    </div>
+      </section>
+
+      <!-- PAGE 6: GLOBAL DIRECTORY SEARCH -->
+      <section class="page-view" id="search">
+        <div class="glass-card" style="margin-bottom:24px;">
+          <h2 style="font-size:1.4rem; font-weight:800; margin-bottom:6px;">Application Directory Search</h2>
+          <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:20px;">Instantly filter through institutional dossiers by applicant name, ID, status or category.</p>
+
+          <div style="display:grid; grid-template-columns:2fr 1fr 1fr; gap:14px;" class="track-input-row">
+            <div>
+              <label class="form-label" for="dir-query">Search Term</label>
+              <input class="input-futuristic" id="dir-query" placeholder="Type name, ID (e.g. SCH-2026), or keyword...">
+            </div>
+            <div>
+              <label class="form-label" for="dir-type">Type Filter</label>
+              <select class="select-futuristic" id="dir-type">
+                <option value="">All Categories</option>
+                <option value="Scholarship">Scholarship</option>
+                <option value="Certificate">Certificate</option>
+                <option value="Admission">Admission</option>
+                <option value="Job">Job</option>
+                <option value="License">License</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label" for="dir-status">Status Filter</label>
+              <select class="select-futuristic" id="dir-status">
+                <option value="">All Statuses</option>
+                <option value="Submitted">Submitted</option>
+                <option value="Document Verification">Document Verification</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <span style="color:var(--text-muted); font-size:0.85rem;" id="dir-count-label">Displaying 6 of 6 institutional dossiers</span>
+        </div>
+
+        <div id="dir-results-container">
+      <div class="glass-card" style="margin-bottom:12px; padding:18px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+              <b style="font-size:1.1rem; font-family:'JetBrains Mono', monospace;">SCH-2026-1001</b>
+              <span class="badge-status b-violet"><span class="status-dot"></span> Document Verification</span>
+            </div>
+            <div style="color:var(--text-muted); font-size:0.85rem;">
+              Applicant: <b>Ananya R.</b> • Category: Scholarship • Submitted: 12 Sep 2026
+            </div>
+          </div>
+          <button class="btn-futuristic btn-primary btn-sm" type="button" onclick="trackFromExternal('SCH-2026-1001')">
+            Track Dossier →
+          </button>
+        </div>
+      </div>
+    
+      <div class="glass-card" style="margin-bottom:12px; padding:18px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+              <b style="font-size:1.1rem; font-family:'JetBrains Mono', monospace;">CER-2026-2002</b>
+              <span class="badge-status b-violet"><span class="status-dot"></span> Document Verification</span>
+            </div>
+            <div style="color:var(--text-muted); font-size:0.85rem;">
+              Applicant: <b>Rahul K.</b> • Category: Certificate • Submitted: 05 Oct 2026
+            </div>
+          </div>
+          <button class="btn-futuristic btn-primary btn-sm" type="button" onclick="trackFromExternal('CER-2026-2002')">
+            Track Dossier →
+          </button>
+        </div>
+      </div>
+    
+      <div class="glass-card" style="margin-bottom:12px; padding:18px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+              <b style="font-size:1.1rem; font-family:'JetBrains Mono', monospace;">ADM-2026-3003</b>
+              <span class="badge-status b-green"><span class="status-dot"></span> Approved</span>
+            </div>
+            <div style="color:var(--text-muted); font-size:0.85rem;">
+              Applicant: <b>Meera S.</b> • Category: Admission • Submitted: 18 Aug 2026
+            </div>
+          </div>
+          <button class="btn-futuristic btn-primary btn-sm" type="button" onclick="trackFromExternal('ADM-2026-3003')">
+            Track Dossier →
+          </button>
+        </div>
+      </div>
+    
+      <div class="glass-card" style="margin-bottom:12px; padding:18px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+              <b style="font-size:1.1rem; font-family:'JetBrains Mono', monospace;">JOB-2026-4004</b>
+              <span class="badge-status b-cyan"><span class="status-dot"></span> Under Review</span>
+            </div>
+            <div style="color:var(--text-muted); font-size:0.85rem;">
+              Applicant: <b>Karthik P.</b> • Category: Job • Submitted: 29 Sep 2026
+            </div>
+          </div>
+          <button class="btn-futuristic btn-primary btn-sm" type="button" onclick="trackFromExternal('JOB-2026-4004')">
+            Track Dossier →
+          </button>
+        </div>
+      </div>
+    
+      <div class="glass-card" style="margin-bottom:12px; padding:18px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+              <b style="font-size:1.1rem; font-family:'JetBrains Mono', monospace;">LIC-2026-5005</b>
+              <span class="badge-status b-red"><span class="status-dot"></span> Rejected</span>
+            </div>
+            <div style="color:var(--text-muted); font-size:0.85rem;">
+              Applicant: <b>Sana M.</b> • Category: License • Submitted: 02 Sep 2026
+            </div>
+          </div>
+          <button class="btn-futuristic btn-primary btn-sm" type="button" onclick="trackFromExternal('LIC-2026-5005')">
+            Track Dossier →
+          </button>
+        </div>
+      </div>
+    
+      <div class="glass-card" style="margin-bottom:12px; padding:18px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+              <b style="font-size:1.1rem; font-family:'JetBrains Mono', monospace;">SCH-2026-1006</b>
+              <span class="badge-status b-blue"><span class="status-dot"></span> Submitted</span>
+            </div>
+            <div style="color:var(--text-muted); font-size:0.85rem;">
+              Applicant: <b>Vikram D.</b> • Category: Scholarship • Submitted: 24 Oct 2026
+            </div>
+          </div>
+          <button class="btn-futuristic btn-primary btn-sm" type="button" onclick="trackFromExternal('SCH-2026-1006')">
+            Track Dossier →
+          </button>
+        </div>
+      </div>
+    </div>
+      </section>
+
+      <!-- PAGE 7: SUBSCRIPTIONS & PLANS -->
+      <section class="page-view" id="subscription">
+        <div style="text-align:center; max-width:680px; margin:0 auto 30px;">
+          <span class="badge-status b-violet" style="margin-bottom:12px;"><span class="status-dot"></span> Flexible SaaS Tiers</span>
+          <h1 style="font-size:2.4rem; font-weight:800; letter-spacing:-0.03em; margin-bottom:10px;">
+            Choose your SmartTrack Plan
+          </h1>
+          <p style="color:var(--text-muted); font-size:1rem;">
+            Empower your application process with automated document diagnostics, proactive status changes, and priority guidance.
+          </p>
+
+          <!-- Monthly / Yearly Billing Toggle -->
+          <div class="billing-toggle-wrap">
+            <span style="font-size:0.9rem; font-weight:700;">Monthly</span>
+            <div class="billing-switch-btn" id="billing-cycle-switch">
+              <button class="switch-pill active" id="btn-monthly" onclick="setBillingCycle('monthly')">Monthly</button>
+              <button class="switch-pill" id="btn-yearly" onclick="setBillingCycle('yearly')">Yearly</button>
+            </div>
+            <span style="font-size:0.9rem; font-weight:700;">Yearly</span>
+            <span class="save-badge">Save ~15%</span>
+          </div>
+        </div>
+
+        <!-- 3 Pricing Cards -->
+        <div class="pricing-plans-grid">
+
+          <!-- Plan 1: Free Trial -->
+          <div class="plan-card">
+            <span style="font-size:1.8rem; margin-bottom:12px;">🌱</span>
+            <h3 style="font-size:1.3rem; font-weight:800;">Free Trial</h3>
+            <p style="color:var(--text-muted); font-size:0.88rem;">Explore SmartTrack core intelligence for one full day.</p>
+            <div class="plan-price-large">₹0 <small>/ 1 day</small></div>
+            <ul class="plan-features-list">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Application status tracking</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Plain-English status explanations</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Basic next-step recommendations</li>
+              <li style="color:var(--text-sub);"><span style="color:var(--text-sub);">✕</span> Document verification alerts</li>
+            </ul>
+            <button class="btn-futuristic btn-ghost" onclick="openCheckoutModal('Free Trial', 0, '1 Day')">Start 1-Day Free Trial</button>
+          </div>
+
+          <!-- Plan 2: Standard -->
+          <div class="plan-card">
+            <span style="font-size:1.8rem; margin-bottom:12px;">⭐</span>
+            <h3 style="font-size:1.3rem; font-weight:800;">Standard</h3>
+            <p style="color:var(--text-muted); font-size:0.88rem;">Essential tracking &amp; document alerting for applicants.</p>
+            <div class="plan-price-large" id="price-standard">₹149 <small>/ month</small></div>
+            <p style="font-size:0.82rem; color:var(--pri-cyan); font-weight:600; margin-top:-4px;" id="subtext-standard">₹1,799 / year</p>
+            <ul class="plan-features-list">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Everything in Free Trial</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Automated document error alerts</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Multi-channel notification updates</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Action requirement guidance</li>
+            </ul>
+            <button class="btn-futuristic btn-primary" id="btn-choose-standard" onclick="openSelectedTier('Standard')">Choose Standard</button>
+          </div>
+
+          <!-- Plan 3: Premium (Highlighted) -->
+          <div class="plan-card highlighted">
+            <div class="popular-badge-ribbon">Most Popular • Recommended</div>
+            <span style="font-size:1.8rem; margin-bottom:12px;">💎</span>
+            <h3 style="font-size:1.3rem; font-weight:800;">Premium AI</h3>
+            <p style="color:var(--text-muted); font-size:0.88rem;">Enhanced guidance, OCR audits, and dedicated assistance.</p>
+            <div class="plan-price-large" id="price-premium" style="color:var(--pri-cyan-bright);">₹249 <small>/ month</small></div>
+            <p style="font-size:0.82rem; color:var(--pri-violet-bright); font-weight:600; margin-top:-4px;" id="subtext-premium">₹2,999 / year</p>
+            <ul class="plan-features-list">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Everything in Standard Tier</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Autonomous OCR document pre-check</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Priority administrative verification</li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg> Predictive backlog delay estimator</li>
+            </ul>
+            <button class="btn-futuristic btn-cyan" id="btn-choose-premium" onclick="openSelectedTier('Premium')">Get Premium AI</button>
+          </div>
+
+        </div>
+
+        <!-- Active Plan Status Banner -->
+        <div class="glass-card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+          <div>
+            <h4 style="font-size:1.05rem; font-weight:800; margin-bottom:4px;">Current Subscription Status</h4>
+            <p style="color:var(--text-muted); font-size:0.88rem; margin:0;" id="planmsg">
+              Active Plan: <b>Free Trial</b> • Prototype demonstration mode.
+            </p>
+          </div>
+          <span class="badge-status b-green"><span class="status-dot"></span> Active &amp; Valid</span>
+        </div>
+
+        <!-- Feature Comparison Matrix -->
+        <div class="comparison-table-wrap">
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:16px;">Feature Comparison Matrix</h3>
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Feature Capability</th>
+                <th>Free Trial</th>
+                <th>Standard</th>
+                <th>Premium AI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Application Status Lookup</td>
+                <td>✓ Yes</td>
+                <td>✓ Yes</td>
+                <td>✓ Yes</td>
+              </tr>
+              <tr>
+                <td>Plain-English Explanation</td>
+                <td>✓ Basic</td>
+                <td>✓ Full</td>
+                <td>✓ Full + Diagnostic</td>
+              </tr>
+              <tr>
+                <td>Document Correction Alerts</td>
+                <td>✕ No</td>
+                <td>✓ Yes</td>
+                <td>✓ Instant OCR Pre-Check</td>
+              </tr>
+              <tr>
+                <td>Predictive Delay Reasoning</td>
+                <td>✕ No</td>
+                <td>✓ Standard</td>
+                <td>✓ High Precision</td>
+              </tr>
+              <tr>
+                <td>Multi-Application Portfolio</td>
+                <td>1 Application</td>
+                <td>Up to 5</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <td>Support Level</td>
+                <td>Community</td>
+                <td>Standard Email</td>
+                <td>Priority 24/7 Queue</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PAGE 8: ANALYTICS & INTELLIGENCE (ADMIN) -->
+      <section class="page-view" id="analytics">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:14px;">
+          <div>
+            <h2 style="font-size:1.6rem; font-weight:800; letter-spacing:-0.02em;">Executive Analytics &amp; Intelligence</h2>
+            <p style="color:var(--text-muted); font-size:0.88rem;">Aggregated processing benchmarks, document failure diagnostics, and stage velocity metrics.</p>
+          </div>
+          <span class="badge-status b-cyan"><span class="status-dot"></span> System Live Feed</span>
+        </div>
+
+        <!-- KPI Metrics Grid -->
+        <div class="stats-grid-4" id="analytics-kpi-grid"></div>
+
+        <!-- Interactive Glowing Charts -->
+        <div class="two-col-grid" style="margin-bottom:24px;">
+          <!-- Chart 1: Status Distribution -->
+          <div class="analytics-chart-card">
+            <div class="chart-title-flex">
+              <h3 style="font-size:1.05rem; font-weight:800;">Application Status Distribution</h3>
+              <span class="badge-status b-blue">Live Roster</span>
+            </div>
+            <div class="donut-chart-wrap" id="status-donut-chart-area"></div>
+          </div>
+
+          <!-- Chart 2: Category Breakdown -->
+          <div class="analytics-chart-card">
+            <div class="chart-title-flex">
+              <h3 style="font-size:1.05rem; font-weight:800;">Applications by Category</h3>
+              <span class="badge-status b-violet">Distribution</span>
+            </div>
+            <div id="category-bars-area"></div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Chart 3: Turnaround Days per Stage -->
+          <div class="analytics-chart-card">
+            <div class="chart-title-flex">
+              <h3 style="font-size:1.05rem; font-weight:800;">Average Turnaround Days Per Stage</h3>
+              <span class="badge-status b-cyan">Velocity Benchmark</span>
+            </div>
+            <div id="stage-velocity-bars-area"></div>
+          </div>
+
+          <!-- Chart 4: Common Delay Reasons -->
+          <div class="analytics-chart-card">
+            <div class="chart-title-flex">
+              <h3 style="font-size:1.05rem; font-weight:800;">Root Causes of Application Delays</h3>
+              <span class="badge-status b-amber">Actionable Diagnostics</span>
+            </div>
+            <div id="delay-reasons-bars-area"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 9: HELP CENTER & AI ASSISTANT -->
+      <section class="page-view" id="help">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:14px;">
+          <div>
+            <h2 style="font-size:1.6rem; font-weight:800; letter-spacing:-0.02em;">Help Center &amp; AI Assistant</h2>
+            <p style="color:var(--text-muted); font-size:0.88rem;">Step-by-step guidance, institutional FAQs, and simulated AI inquiry resolution.</p>
+          </div>
+          <span class="badge-status b-blue"><span class="status-dot"></span> Knowledge Base v2.4</span>
+        </div>
+
+        <div class="two-col-grid" style="margin-bottom:24px;">
+          <div class="glass-card">
+            <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:12px;">🧭 How to Track Your Application</h3>
+            <ol style="padding-left:20px; color:var(--text-muted); line-height:1.8; font-size:0.92rem;">
+              <li>Navigate to the <b>Live Tracking</b> tab from the sidebar.</li>
+              <li>Input your institutional reference code (e.g., <code style="color:var(--pri-cyan);">SCH-2026-1001</code>).</li>
+              <li>Choose the appropriate application classification from the dropdown.</li>
+              <li>Click <b>Track Dossier</b> to examine full timeline progress, stage details, and necessary actions.</li>
+            </ol>
+          </div>
+
+          <div class="glass-card">
+            <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:12px;">📞 Institutional Helpline (Demo)</h3>
+            <p style="color:var(--text-muted); font-size:0.92rem; line-height:1.7;">
+              📧 <b>Central Support:</b> <a href="mailto:support@smarttrack.edu" style="color:var(--pri-cyan); text-decoration:none;">support@smarttrack.edu</a><br>
+              📱 <b>Toll-Free Helpline:</b> +91 1800-425-0099<br>
+              🕒 <b>Desk Hours:</b> Mon–Fri, 09:30 – 17:30 IST<br>
+              <small style="color:var(--text-sub);">Sample demonstration details for college exhibition.</small>
+            </p>
+          </div>
+        </div>
+
+        <!-- Simulated AI Status Copilot -->
+        <div class="ai-assistant-simulator-card">
+          <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
+            <div style="width:36px; height:36px; border-radius:10px; background:linear-gradient(135deg, var(--pri-cyan), var(--pri-violet)); display:grid; place-items:center;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><path d="M12 2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"></path><rect x="4" y="8" width="16" height="12" rx="2"></rect><circle cx="9" cy="14" r="1.5"></circle><circle cx="15" cy="14" r="1.5"></circle></svg>
+            </div>
+            <div>
+              <h3 style="font-size:1.1rem; font-weight:800;">SmartTrack AI Copilot</h3>
+              <p style="color:var(--text-muted); font-size:0.78rem;">Ask instant questions regarding statuses, required documents, or turnaround times.</p>
+            </div>
+          </div>
+
+          <div class="ai-chat-bubble" id="ai-copilot-response">
+            👋 <b>Hello!</b> I am your SmartTrack AI Guidance Assistant. Click any of the frequently asked prompt buttons below or ask your own question to understand what your status means!
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+            <button class="sample-chip-btn" type="button" onclick="askAiCopilot('What does Document Verification mean?')">What does Document Verification mean?</button>
+            <button class="sample-chip-btn" type="button" onclick="askAiCopilot('Why is my scholarship verification delayed?')">Why is my verification delayed?</button>
+            <button class="sample-chip-btn" type="button" onclick="askAiCopilot('What should I do if a document is flagged?')">How do I fix a flagged document?</button>
+            <button class="sample-chip-btn" type="button" onclick="askAiCopilot('Can I pay my admission fee online?')">How do I complete admission?</button>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <h3 style="font-size:1.3rem; font-weight:800; margin:28px 0 16px;">Frequently Answered Inquiries</h3>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <details class="glass-card" style="padding:16px 20px;">
+            <summary style="font-weight:700; cursor:pointer; font-size:0.95rem;">What does “Document Verification” mean in practice?</summary>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-top:10px; line-height:1.6;">
+              Institutional verification officers check the authenticity, legible resolution, and metadata validity of your uploaded documents against government criteria. You only need to take action if a specific document alert is flagged.
+            </p>
+          </details>
+          <details class="glass-card" style="padding:16px 20px;">
+            <summary style="font-weight:700; cursor:pointer; font-size:0.95rem;">What steps must I take if a document is marked as incorrect or missing?</summary>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-top:10px; line-height:1.6;">
+              Head over to the <b>Document Center</b> tab, review the exact problem explanation (e.g., “unclear scan” or “not uploaded”), choose a crisp PDF or JPG under 2.0 MB, and click <b>Submit Corrections</b>. Your dossier will automatically re-enter the verification queue.
+            </p>
+          </details>
+          <details class="glass-card" style="padding:16px 20px;">
+            <summary style="font-weight:700; cursor:pointer; font-size:0.95rem;">Is this platform connected to a live production database?</summary>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-top:10px; line-height:1.6;">
+              This system is an advanced enterprise prototype built for presentation and academic demonstration at Vignan University. It features pre-configured realistic applicant dossiers, live validation, and an interactive payment demonstration.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- PAGE 10: LOGIN & AUTH -->
+      <section class="page-view" id="login">
+        <div class="login-centered-wrap">
+          <div class="login-glass-box">
+            <div style="text-align:center; margin-bottom:20px;">
+              <div class="brand-icon" style="margin:0 auto 14px; width:48px; height:48px;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+              </div>
+              <h2 style="font-size:1.6rem; font-weight:800; letter-spacing:-0.02em;">Welcome to SmartTrack</h2>
+              <p style="color:var(--text-muted); font-size:0.88rem;">Authenticate to access personalized application portfolios.</p>
+            </div>
+
+            <!-- Role Selector Tabs -->
+            <div class="login-tabs-row">
+              <button class="login-tab-btn active" id="tab-student" type="button" onclick="setLoginRole('student')">Student Portal</button>
+              <button class="login-tab-btn" id="tab-admin" type="button" onclick="setLoginRole('admin')">Admin / Officer Portal</button>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="lu">Institutional Email</label>
+              <input class="input-futuristic" id="lu" type="email" placeholder="e.g. student@demo.edu" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="lp">Password</label>
+              <div class="pw-input-wrap">
+                <input class="input-futuristic" id="lp" type="password" placeholder="Enter password" autocomplete="off">
+                <button class="pw-toggle-btn" type="button" id="btn-toggle-pw" onclick="togglePasswordVisibility()">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="pw-eye-icon"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="login-err-banner" class="alert-box-futuristic warn" style="display:none; margin-bottom:16px;">
+              <span id="login-err-text">Invalid credentials.</span>
+            </div>
+
+            <button class="btn-futuristic btn-primary" id="btn-login-submit" type="button" style="width:100%; margin-bottom:20px;">
+              Sign In to Account
+            </button>
+
+            <!-- Quick Demo Credentials One-Click Buttons -->
+            <div style="border-top:1px solid var(--border-glass); padding-top:18px;">
+              <span style="display:block; font-size:0.78rem; color:var(--text-muted); font-weight:700; margin-bottom:10px; text-transform:uppercase;">One-Click Demo Autofill:</span>
+              <div style="display:flex; gap:10px;">
+                <button class="btn-futuristic btn-ghost btn-sm" type="button" style="flex:1;" onclick="fillDemoCredentials('student')">
+                  👨‍🎓 Student Demo
+                </button>
+                <button class="btn-futuristic btn-ghost btn-sm" type="button" style="flex:1;" onclick="fillDemoCredentials('admin')">
+                  🛡️ Officer Demo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer style="text-align:center; padding:30px 20px; color:var(--text-sub); font-size:0.82rem; border-top:1px solid var(--border-glass); margin-top:auto;">
+      <p style="margin-bottom:6px;">SmartTrack AI • Autonomous Application Status &amp; Guidance Intelligence Platform</p>
+      <p style="margin:0;">Designed for college exhibition • B.Tech Data Science project by Shaik Tashif, Vignan University.</p>
+    </footer>
+  </div>
+</div>
+
+<!-- ==========================================================================
+     DEMONSTRATION PAYMENT CHECKOUT MODAL
+     ========================================================================== -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal-checkout-card">
+    <canvas id="confetti-canvas"></canvas>
+    <div class="modal-header">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-size:1.3rem;">💳</span>
+        <h3 style="font-size:1.15rem; font-weight:800;">Demonstration Checkout Gateway</h3>
+      </div>
+      <button class="modal-close-btn" type="button" onclick="closeCheckoutModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="modal-body" id="checkout-modal-body">
+      <!-- Order Summary Card -->
+      <div class="glass-card" style="padding:18px; margin-bottom:20px; background:rgba(255,255,255,0.03);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <span style="font-weight:700; font-size:1rem;" id="checkout-plan-title">Standard Monthly</span>
+          <span class="badge-status b-violet" id="checkout-plan-cycle">1 Month</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; color:var(--text-muted); font-size:0.85rem; margin-bottom:4px;">
+          <span>Platform Fee &amp; Cloud Maintenance</span>
+          <span style="color:var(--acc-emerald);">₹0.00 (Free)</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; color:var(--text-muted); font-size:0.85rem; margin-bottom:8px;">
+          <span>Taxes (GST 18%)</span>
+          <span>Included</span>
+        </div>
+        <div style="border-top:1px solid var(--border-glass); padding-top:10px; display:flex; justify-content:space-between; align-items:center;">
+          <b style="font-size:1rem;">Total Payable:</b>
+          <b style="font-size:1.4rem; color:var(--pri-cyan-bright); font-family:'JetBrains Mono', monospace;" id="checkout-total-price">₹149</b>
+        </div>
+      </div>
+
+      <!-- Payment Method Selection Tabs -->
+      <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:10px;">Select UPI / Payment Method</h4>
+      <div class="payment-methods-grid">
+        <div class="pay-method-card selected" data-method="gpay" onclick="selectPayMethod('gpay')">
+          <div style="font-size:1.5rem;">🔵</div>
+          <span class="pay-brand-logo">Google Pay</span>
+        </div>
+        <div class="pay-method-card" data-method="phonepe" onclick="selectPayMethod('phonepe')">
+          <div style="font-size:1.5rem;">🟣</div>
+          <span class="pay-brand-logo">PhonePe</span>
+        </div>
+        <div class="pay-method-card" data-method="paytm" onclick="selectPayMethod('paytm')">
+          <div style="font-size:1.5rem;">🔷</div>
+          <span class="pay-brand-logo">Paytm UPI</span>
+        </div>
+        <div class="pay-method-card" data-method="bhim" onclick="selectPayMethod('bhim')">
+          <div style="font-size:1.5rem;">🟠</div>
+          <span class="pay-brand-logo">BHIM UPI</span>
+        </div>
+        <div class="pay-method-card" data-method="qr" onclick="selectPayMethod('qr')">
+          <div style="font-size:1.5rem;">📱</div>
+          <span class="pay-brand-logo">Dynamic QR</span>
+        </div>
+      </div>
+
+      <!-- Method Detail Area: Custom UPI ID vs QR -->
+      <div id="method-detail-area">
+        <div class="form-group" id="upi-input-group">
+          <label class="form-label" for="upi-id-input">Virtual Payment Address (UPI ID)</label>
+          <div style="display:flex; gap:10px;">
+            <input class="input-futuristic" id="upi-id-input" value="student@okhdfcbank" placeholder="yourname@upi">
+            <button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="showToast('UPI Handle verified!')">Verify</button>
+          </div>
+        </div>
+
+        <div class="qr-demo-container" id="qr-display-group" style="display:none;">
+          <div class="qr-laser-box">
+            <div class="laser-scan-line"></div>
+            <!-- Dynamic SVG QR Code Representation -->
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+              <rect x="5" y="5" width="25" height="25" fill="#060913" rx="3"></rect>
+              <rect x="9" y="9" width="17" height="17" fill="#ffffff" rx="2"></rect>
+              <rect x="12" y="12" width="11" height="11" fill="#060913"></rect>
+              
+              <rect x="70" y="5" width="25" height="25" fill="#060913" rx="3"></rect>
+              <rect x="74" y="9" width="17" height="17" fill="#ffffff" rx="2"></rect>
+              <rect x="77" y="12" width="11" height="11" fill="#060913"></rect>
+
+              <rect x="5" y="70" width="25" height="25" fill="#060913" rx="3"></rect>
+              <rect x="9" y="74" width="17" height="17" fill="#ffffff" rx="2"></rect>
+              <rect x="12" y="77" width="11" height="11" fill="#060913"></rect>
+
+              <!-- Dense Data Matrix Elements -->
+              <rect x="36" y="8" width="6" height="6" fill="#060913"></rect>
+              <rect x="48" y="14" width="12" height="6" fill="#060913"></rect>
+              <rect x="36" y="24" width="8" height="6" fill="#060913"></rect>
+              <rect x="50" y="24" width="6" height="12" fill="#060913"></rect>
+              
+              <rect x="8" y="38" width="8" height="8" fill="#060913"></rect>
+              <rect x="22" y="42" width="14" height="6" fill="#060913"></rect>
+              <rect x="42" y="42" width="16" height="16" fill="#060913"></rect>
+              <rect x="64" y="38" width="8" height="8" fill="#060913"></rect>
+              <rect x="78" y="44" width="14" height="6" fill="#060913"></rect>
+
+              <rect x="36" y="68" width="10" height="10" fill="#060913"></rect>
+              <rect x="52" y="68" width="8" height="8" fill="#060913"></rect>
+              <rect x="66" y="68" width="14" height="6" fill="#060913"></rect>
+              <rect x="48" y="82" width="18" height="8" fill="#060913"></rect>
+              <rect x="72" y="80" width="16" height="12" fill="#060913"></rect>
+            </svg>
+          </div>
+          <span style="font-size:0.8rem; font-weight:700; margin-top:10px; color:var(--text-muted);">
+            Scan with any UPI App • Expires in <span id="qr-timer" style="color:var(--pri-cyan);">04:59</span>
+          </span>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,255,255,0.02); border:1px solid var(--border-glass); border-radius:var(--radius-sm); padding:10px; margin-top:14px; text-align:center;">
+        <span style="font-size:0.75rem; color:var(--text-muted);">
+          🔒 End-to-End Encrypted Simulation • No actual bank debit will occur.
+        </span>
+      </div>
+
+      <button class="btn-futuristic btn-primary" id="btn-confirm-checkout" type="button" style="width:100%; margin-top:18px;" onclick="simulatePaymentProcessing()">
+        Confirm &amp; Activate Plan
+      </button>
+    </div>
+
+    <!-- Success Screen (Replaces body on payment) -->
+    <div class="modal-body" id="checkout-success-body" style="display:none; text-align:center; padding:40px 24px;">
+      <div style="width:72px; height:72px; border-radius:50%; background:rgba(16,185,129,0.15); border:2px solid var(--acc-emerald); display:grid; place-items:center; margin:0 auto 18px; color:var(--acc-emerald); box-shadow:0 0 25px rgba(16,185,129,0.4);">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h2 style="font-size:1.6rem; font-weight:800; margin-bottom:8px;">Payment Verified!</h2>
+      <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:20px;">
+        Your subscription has been activated successfully on the SmartTrack AI network.
+      </p>
+
+      <div class="glass-card" style="padding:16px; margin-bottom:24px; text-align:left; font-size:0.85rem;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span style="color:var(--text-muted);">Transaction Ref:</span>
+          <b id="success-tx-ref" style="font-family:'JetBrains Mono', monospace;">TXN-ST-892401</b>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span style="color:var(--text-muted);">Activated Plan:</span>
+          <b id="success-plan-name">Standard Monthly</b>
+        </div>
+        <div style="display:flex; justify-content:space-between;">
+          <span style="color:var(--text-muted);">Status:</span>
+          <span class="badge-status b-green" style="padding:2px 8px; font-size:0.75rem;"><span class="status-dot"></span> Active</span>
+        </div>
+      </div>
+
+      <button class="btn-futuristic btn-primary" type="button" style="width:100%;" onclick="closeCheckoutModal()">
+        Return to Dashboard
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- ==========================================================================
+     COMPLETE JAVASCRIPT APPLICATION LOGIC
+     ========================================================================== -->
+<script>
+/* --------------------------------------------------------------------------
+   SAMPLE DATA & CORE STATE (PRESERVED & EXPANDED)
+   -------------------------------------------------------------------------- */
+const STAGES = ["Submitted", "Document Verification", "Under Review", "Final Decision"];
+
+const REQ = {
+  Scholarship: ["Income certificate", "Marks memo", "Aadhaar copy", "Bank passbook"],
+  Certificate: ["Proof of address", "Birth certificate", "Photo ID", "Passport photo"],
+  Admission: ["Marks memo", "Transfer certificate", "Photo ID"],
+  Job: ["Resume", "Education certificates", "Photo ID"],
+  License: ["Proof of address", "Medical certificate", "Photo ID"]
+};
+
+const APPS = {
+  "SCH-2026-1001": {
+    type: "Scholarship",
+    name: "Ananya R.",
+    submitted: "12 Sep 2026",
+    status: "Document Verification",
+    badge: "b-violet",
+    stage: 1,
+    dates: ["12 Sep 2026", "13 Sep 2026"],
+    explain: "Your application and documents were received. An officer is now checking your income certificate.",
+    delay: "Verification is taking longer than usual because many scholarship applications arrived this month.",
+    action: false,
+    actionText: "No action required at present.",
+    next: "After verification, your application moves to officer review. Please wait and watch for a notification. No completion date is guaranteed.",
+    docs: []
+  },
+  "CER-2026-2002": {
+    type: "Certificate",
+    name: "Rahul K.",
+    submitted: "05 Oct 2026",
+    status: "Document Verification",
+    badge: "b-amber",
+    stage: 1,
+    dates: ["05 Oct 2026"],
+    explain: "Your application is paused at document verification because two documents need your attention.",
+    delay: "Processing cannot continue until the flagged documents are corrected.",
+    action: true,
+    actionText: "Action required: upload corrected documents.",
+    next: "Upload the corrected documents. Once received, your application goes back into verification and then to review.",
+    docs: [
+      { n: "Proof of address", i: "Uploaded image is blurry and the address is unreadable.", f: "Upload a clear scan or photo (PDF or JPG, under 2 MB)." },
+      { n: "Birth certificate", i: "Not uploaded.", f: "Upload a copy of your birth certificate." }
+    ]
+  },
+  "ADM-2026-3003": {
+    type: "Admission",
+    name: "Meera S.",
+    submitted: "18 Aug 2026",
+    status: "Approved",
+    badge: "b-green",
+    stage: 3,
+    dates: ["18 Aug 2026", "22 Aug 2026", "01 Sep 2026", "09 Sep 2026"],
+    explain: "Congratulations! Your admission application has been approved after all documents were verified.",
+    delay: "",
+    action: true,
+    actionText: "Optional: complete fee payment and report to the admission office with originals.",
+    next: "Collect your admission letter and follow the joining instructions sent to you.",
+    docs: []
+  },
+  "JOB-2026-4004": {
+    type: "Job",
+    name: "Karthik P.",
+    submitted: "29 Sep 2026",
+    status: "Under Review",
+    badge: "b-cyan",
+    stage: 2,
+    dates: ["29 Sep 2026", "03 Oct 2026"],
+    explain: "Your documents are verified. A hiring panel is now reviewing your application.",
+    delay: "",
+    action: false,
+    actionText: "No action required at present.",
+    next: "The panel will shortlist candidates. You will be notified if you are selected for the next round.",
+    docs: []
+  },
+  "LIC-2026-5005": {
+    type: "License",
+    name: "Sana M.",
+    submitted: "02 Sep 2026",
+    status: "Rejected",
+    badge: "b-red",
+    stage: 3,
+    dates: ["02 Sep 2026", "05 Sep 2026", "12 Sep 2026", "20 Sep 2026"],
+    explain: "Your license application was not approved because the medical certificate was older than the allowed period.",
+    delay: "",
+    action: true,
+    actionText: "You may submit a new application with a recent medical certificate.",
+    next: "Apply again with a medical certificate issued within the valid period. Contact support if you need clarification.",
+    docs: []
+  },
+  "SCH-2026-1006": {
+    type: "Scholarship",
+    name: "Vikram D.",
+    submitted: "24 Oct 2026",
+    status: "Submitted",
+    badge: "b-blue",
+    stage: 0,
+    dates: ["24 Oct 2026"],
+    explain: "Your application was received and is waiting in the queue for document verification.",
+    delay: "",
+    action: false,
+    actionText: "No action required at present.",
+    next: "Your documents will be picked up for verification. Please wait for a notification.",
+    docs: []
+  }
+};
+
+const NOTES = [
+  { id: "CER-2026-2002", cat: "Documents", t: "Document correction required", b: "b-amber", m: "Proof of address is unreadable and the birth certificate is missing. Please upload corrected copies.", d: "08 Oct 2026", r: 0 },
+  { id: "SCH-2026-1001", cat: "Status Updates", t: "Status change: Verification", b: "b-violet", m: "Your application moved to Document Verification stage.", d: "13 Sep 2026", r: 0 },
+  { id: "ADM-2026-3003", cat: "Approval Updates", t: "Decision: Approved", b: "b-green", m: "Congratulations! Your admission application has been approved.", d: "09 Sep 2026", r: 0 },
+  { id: "ADM-2026-3003", cat: "Status Updates", t: "Status change: Review", b: "b-cyan", m: "Your application moved to Under Review panel.", d: "01 Sep 2026", r: 1 },
+  { id: "LIC-2026-5005", cat: "Important Alerts", t: "Notice: Decision Finalized", b: "b-red", m: "License application decision rejected due to expired medical certificate.", d: "20 Sep 2026", r: 0 }
+];
+
+const USERS = {
+  "student@demo.edu": {
+    pw: "demo123",
+    name: "Demo Student",
+    role: "student",
+    apps: ["SCH-2026-1001", "CER-2026-2002", "ADM-2026-3003", "SCH-2026-1006"]
+  },
+  "admin@demo.edu": {
+    pw: "admin123",
+    name: "Admin Officer",
+    role: "admin",
+    apps: Object.keys(APPS)
+  }
+};
+
+const PAGES = ["home", "track", "dashboard", "upload", "notifications", "search", "subscription", "analytics", "help", "login"];
+const FIN = ["Approved", "Rejected"];
+
+// Active Application State
+let user = null;
+let nextRoute = "dashboard";
+let selectedUploadApp = null;
+let currentBillingCycle = "monthly";
+let activePlan = "Free Trial";
+let activeNotiFilter = "all";
+let selectedPayMethodName = "gpay";
+let checkoutPlanData = { name: "Standard Monthly", price: 149, cycle: "Monthly" };
+let qrInterval = null;
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+/* --------------------------------------------------------------------------
+   SAFE CLIPBOARD COPY HELPER
+   -------------------------------------------------------------------------- */
+function copyToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      showToast(`Copied ${text} to clipboard`);
+    }).catch(() => {
+      fallbackCopy(text);
+    });
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand("copy");
+    showToast(`Copied ${text} to clipboard`);
+  } catch (e) {
+    showToast(`Application ID: ${text}`);
+  }
+  document.body.removeChild(ta);
+}
+
+/* --------------------------------------------------------------------------
+   ANIMATED PARTICLES BACKGROUND (LIGHTWEIGHT CANVAS)
+   -------------------------------------------------------------------------- */
+const canvas = document.getElementById("bg-canvas");
+const ctx = canvas ? canvas.getContext("2d") : null;
+let particles = [];
+
+function initCanvas() {
+  if (!canvas || !ctx) return;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  particles = [];
+  const count = Math.min(Math.floor(window.innerWidth / 30), 45);
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 1.8 + 0.8,
+      alpha: Math.random() * 0.5 + 0.2
+    });
+  }
+}
+
+function renderCanvas() {
+  if (!canvas || !ctx) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  const color = isLight ? "37, 99, 235" : "59, 130, 246";
+
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${color}, ${p.alpha})`;
+    ctx.fill();
+
+    for (let j = i + 1; j < particles.length; j++) {
+      const p2 = particles[j];
+      const dx = p.x - p2.x;
+      const dy = p.y - p2.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 110) {
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.strokeStyle = `rgba(${color}, ${0.12 * (1 - dist / 110)})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(renderCanvas);
+}
+
+window.addEventListener("resize", initCanvas);
+initCanvas();
+requestAnimationFrame(renderCanvas);
+
+/* --------------------------------------------------------------------------
+   THEME SWITCHER (MIDNIGHT / CYBER / LIGHT)
+   -------------------------------------------------------------------------- */
+const themes = ["dark", "cyber", "light"];
+let themeIdx = 0;
+
+function toggleTheme() {
+  themeIdx = (themeIdx + 1) % themes.length;
+  const newTheme = themes[themeIdx];
+  document.documentElement.setAttribute("data-theme", newTheme);
+  const icon = $("#theme-icon");
+  if (icon) {
+    if (newTheme === "light") {
+      icon.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
+    } else {
+      icon.innerHTML = `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>`;
+    }
+  }
+  showToast(`Theme switched to ${newTheme.toUpperCase()}`);
+}
+const themeBtn = $("#theme-toggle-btn");
+if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
+
+/* --------------------------------------------------------------------------
+   SIDEBAR TOGGLE & MOBILE DRAWER
+   -------------------------------------------------------------------------- */
+const sidebar = $("#app-sidebar");
+const collapseBtn = $("#sidebar-collapse-btn");
+const mobileBtn = $("#mobile-menu-toggle");
+const backdrop = $("#sidebar-backdrop");
+
+if (collapseBtn && sidebar) {
+  collapseBtn.onclick = () => {
+    sidebar.classList.toggle("collapsed");
+  };
+}
+if (mobileBtn && sidebar) {
+  mobileBtn.onclick = () => {
+    sidebar.classList.toggle("mobile-open");
+  };
+}
+if (backdrop && sidebar) {
+  backdrop.onclick = () => {
+    sidebar.classList.remove("mobile-open");
+  };
+}
+
+/* --------------------------------------------------------------------------
+   TOAST NOTIFICATION ENGINE
+   -------------------------------------------------------------------------- */
+function showToast(msg) {
+  const container = $("#toast-container");
+  if (!container) return;
+  const t = document.createElement("div");
+  t.className = "toast-msg-card";
+  t.innerHTML = `<span>⚡</span> <span>${msg}</span>`;
+  container.appendChild(t);
+  setTimeout(() => {
+    t.style.opacity = "0";
+    t.style.transform = "translateX(100%)";
+    t.style.transition = "all 0.3s ease";
+    setTimeout(() => t.remove(), 300);
+  }, 3200);
+}
+
+/* --------------------------------------------------------------------------
+   ROUTING & PAGE LIFECYCLE
+   -------------------------------------------------------------------------- */
+function route() {
+  const hash = (location.hash || "#home").slice(1);
+  const page = PAGES.includes(hash) ? hash : "home";
+  
+  $$(".page-view").forEach(p => p.classList.toggle("active", p.id === page));
+  $$(".nav-item").forEach(a => a.classList.toggle("active", a.dataset.page === page));
+
+  if (sidebar) sidebar.classList.remove("mobile-open");
+  window.scrollTo(0, 0);
+
+  if (PAGE_HOOKS[page]) PAGE_HOOKS[page]();
+}
+
+window.addEventListener("hashchange", route);
+
+/* --------------------------------------------------------------------------
+   LIVE APPLICATION TRACKING LOGIC
+   -------------------------------------------------------------------------- */
+function getStatusBadge(status) {
+  switch (status) {
+    case "Submitted": return "b-blue";
+    case "Document Verification": return "b-violet";
+    case "Under Review": return "b-cyan";
+    case "Approved": return "b-green";
+    case "Rejected": return "b-red";
+    default: return "b-blue";
+  }
+}
+
+function searchDossier() {
+  const appNoInput = $("#appno");
+  const appTypeInput = $("#apptype");
+  const resultWrap = $("#dossier-result-view");
+  const errBanner = $("#track-err-banner");
+  const errText = $("#track-err-text");
+
+  if (!appNoInput || !appTypeInput || !resultWrap) return;
+
+  const id = appNoInput.value.trim().toUpperCase();
+  const type = appTypeInput.value;
+
+  resultWrap.style.display = "none";
+
+  if (!id) {
+    errBanner.style.display = "flex";
+    errText.textContent = "Please enter an application number.";
+    return;
+  }
+
+  const a = APPS[id];
+  if (!a) {
+    errBanner.style.display = "flex";
+    errText.textContent = `No application found for “${id}”. Please try one of the sample chips below.`;
+    return;
+  }
+
+  // Smooth Category Sync if Mismatched
+  if (a.type !== type) {
+    appTypeInput.value = a.type;
+    showToast(`Category automatically updated to ${a.type} for ${id}`);
+  }
+
+  errBanner.style.display = "none";
+
+  const isFinal = a.status === "Approved" || a.status === "Rejected";
+  const completedStages = isFinal ? 4 : a.stage;
+  const pct = Math.round((completedStages / 4) * 100);
+  const badgeClass = getStatusBadge(a.status);
+
+  // 4-Stage Timeline Cards
+  const timelineHtml = STAGES.map((s, idx) => {
+    const isDone = idx <= a.stage && (idx < a.stage || isFinal);
+    const isCurrent = idx === a.stage && !isFinal;
+    const stageClass = isDone ? "done" : isCurrent ? "cur" : "";
+    const stageLabel = idx === 3 && isFinal ? a.status : s;
+    const stageDate = isDone && a.dates[idx] ? a.dates[idx] : isCurrent ? "In Progress" : "Upcoming";
+
+    return `
+      <div class="tl-step-card ${stageClass}">
+        <div class="tl-step-num">${isDone ? "✓" : idx + 1}</div>
+        <div class="tl-step-title">${stageLabel}</div>
+        <div class="tl-step-date">${stageDate}</div>
+      </div>
+    `;
+  }).join("");
+
+  // Document Audit Section
+  let docsHtml = "";
+  if (a.docs && a.docs.length > 0) {
+    docsHtml = `
+      <div class="glass-card" style="margin-top:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 style="font-size:1.15rem; font-weight:800;">📄 Document Audit Alerts</h3>
+          <span class="badge-status b-amber"><span class="status-dot"></span> Action Required (${a.docs.length})</span>
+        </div>
+        ${a.docs.map(d => `
+          <div class="alert-box-futuristic warn" style="margin-bottom:12px;">
+            <div>
+              <b style="font-size:0.95rem; color:#ffffff;">${d.n}</b>
+              <div style="margin:4px 0 2px;"><b>Problem:</b> ${d.i}</div>
+              <div style="color:#ffffff;"><b>Remedy:</b> ${d.f}</div>
+            </div>
+          </div>
+        `).join("")}
+        <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+          <button class="btn-futuristic btn-cyan btn-sm" type="button" onclick="openDocCenterWithApp('${id}')">Upload Replacement in Document Center →</button>
+          <button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="toggleReqDocs()">Toggle Required Docs Checklist</button>
+        </div>
+        <div id="req-docs-panel" class="hide" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-glass);">
+          <b>Mandatory documents for ${a.type}:</b>
+          <ul style="padding-left:20px; margin-top:8px; color:var(--text-muted); font-size:0.9rem;">
+            ${REQ[a.type].map(x => `<li>${x}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    `;
+  } else {
+    docsHtml = `
+      <div class="glass-card" style="margin-top:20px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 style="font-size:1.15rem; font-weight:800;">📄 Document Verification Audit</h3>
+          <span class="badge-status b-green"><span class="status-dot"></span> All Files Validated</span>
+        </div>
+        <div class="alert-box-futuristic ok">
+          <div>
+            <b>✅ Clean Verification Record</b><br>
+            All submitted files meet quality, resolution, and authenticity guidelines.
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="toggleReqDocs()">View Checklist for ${a.type}</button>
+          <div id="req-docs-panel" class="hide" style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border-glass);">
+            <b>Standard required documents:</b>
+            <ul style="padding-left:20px; margin-top:8px; color:var(--text-muted); font-size:0.9rem;">
+              ${REQ[a.type].map(x => `<li>${x}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Full Dossier View Pre-computations (Safe, Non-JSX ES6)
+  const isActionNeeded = a.action && a.status !== "Approved";
+  const actionColor = isActionNeeded ? "var(--acc-amber)" : "var(--acc-emerald)";
+  const actionLabel = isActionNeeded 
+    ? "Action Needed ⚠️" 
+    : (a.status === "Approved" ? "Optional Next Step" : "No Action Needed ✓");
+  const actionBoxClass = isActionNeeded ? "warn" : "ok";
+  const phaseLabel = isFinal ? "Final Decision" : STAGES[a.stage];
+
+  const delayHtml = a.delay ? `
+    <div class="alert-box-futuristic warn" style="margin-top:14px;">
+      <div>
+        <b style="color:#ffffff;">Diagnostic Delay Analysis:</b><br>
+        ${a.delay}
+      </div>
+    </div>
+  ` : "";
+
+  resultWrap.innerHTML = `
+    <div class="dossier-header-card">
+      <div class="dossier-top-flex">
+        <div class="dossier-id-group">
+          <span class="dossier-id-title">${id}</span>
+          <button class="copy-id-btn" type="button" title="Copy ID" onclick="copyToClipboard('${id}')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+          <span style="color:var(--text-muted); font-size:1rem;">&bull; ${a.type} &bull; ${a.name}</span>
+        </div>
+        <span class="badge-status ${badgeClass}">
+          <span class="status-dot"></span>
+          ${a.status}
+        </span>
+      </div>
+
+      <div class="dossier-meta-grid">
+        <div class="meta-item">
+          <b>Submission Timestamp</b>
+          <span>${a.submitted}</span>
+        </div>
+        <div class="meta-item">
+          <b>Current Phase</b>
+          <span>${phaseLabel}</span>
+        </div>
+        <div class="meta-item">
+          <b>Action Required?</b>
+          <span style="color:${actionColor};">${actionLabel}</span>
+        </div>
+        <div class="meta-item">
+          <b>AI Confidence Score</b>
+          <span style="color:var(--pri-cyan);">99.4% Validated</span>
+        </div>
+      </div>
+
+      <div class="animated-progress-wrap">
+        <div class="progress-header">
+          <span>Overall Verification Progress</span>
+          <span style="color:var(--pri-cyan);">${pct}% Complete</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill-bar" style="width:${pct}%;"></div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline-futuristic">
+        ${timelineHtml}
+      </div>
+    </div>
+
+    <!-- Explanations and Next Steps Grid -->
+    <div class="two-col-grid">
+      <div class="glass-card">
+        <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:10px;">💬 AI Status Explanation</h3>
+        <p style="color:var(--text-main); font-size:0.95rem; line-height:1.6;">${a.explain}</p>
+        ${delayHtml}
+      </div>
+
+      <div class="glass-card">
+        <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:10px;">🧭 What Happens Next?</h3>
+        <div class="alert-box-futuristic ${actionBoxClass}">
+          <div>
+            <b>${a.actionText}</b>
+          </div>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-top:12px; line-height:1.6;">${a.next}</p>
+      </div>
+    </div>
+
+    ${docsHtml}
+  `;
+
+  resultWrap.style.display = "block";
+}
+
+function toggleReqDocs() {
+  const p = $("#req-docs-panel");
+  if (p) p.classList.toggle("hide");
+}
+
+const btnTrackGo = $("#btn-track-go");
+if (btnTrackGo) btnTrackGo.addEventListener("click", searchDossier);
+
+const appNoEl = $("#appno");
+if (appNoEl) appNoEl.addEventListener("keydown", e => { if (e.key === "Enter") searchDossier(); });
+
+$$(".sample-chip-btn").forEach(btn => {
+  btn.onclick = () => {
+    const id = btn.dataset.id;
+    if (id && APPS[id]) {
+      $("#appno").value = id;
+      $("#apptype").value = APPS[id].type;
+      searchDossier();
+    }
+  };
+});
+
+function openDocCenterWithApp(appId) {
+  selectedUploadApp = appId;
+  location.hash = "#upload";
+}
+
+/* --------------------------------------------------------------------------
+   DASHBOARD DATA & ANIMATED COUNTERS
+   -------------------------------------------------------------------------- */
+function animateValue(elem, start, end, duration) {
+  if (!elem) return;
+  let startTimestamp = null;
+  const step = (timestamp) => {
+    if (!startTimestamp) startTimestamp = timestamp;
+    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+    elem.innerText = Math.floor(progress * (end - start) + start);
+    if (progress < 1) {
+      window.requestAnimationFrame(step);
+    }
+  };
+  window.requestAnimationFrame(step);
+}
+
+function drawDashboard() {
+  const userApps = (user && user.role === "admin") ? Object.keys(APPS) : (user ? user.apps : ["SCH-2026-1001", "CER-2026-2002", "ADM-2026-3003", "SCH-2026-1006"]);
+  const list = userApps.map(id => [id, APPS[id]]).filter(x => x[1]);
+
+  const welcomeTitle = $("#dash-welcome-title");
+  const countSpan = $("#dash-apps-count");
+  if (welcomeTitle) welcomeTitle.textContent = user ? `Welcome Back, ${user.name}` : "Portfolio Dashboard (Guest Demo)";
+  if (countSpan) countSpan.textContent = `${list.length} Applications Monitored`;
+
+  const total = list.length;
+  const needAction = list.filter(([i, a]) => a.docs && a.docs.length > 0).length;
+  const inProgress = list.filter(([i, a]) => !FIN.includes(a.status)).length;
+  const approved = list.filter(([i, a]) => a.status === "Approved").length;
+
+  const statsData = [
+    { label: "Total Applications", val: total, icon: "📁", trend: "+12% this month", trendClass: "trend-pill-up", color: "var(--pri-blue)" },
+    { label: "In Progress", val: inProgress, icon: "⏳", trend: "Active processing", trendClass: "trend-pill-up", color: "var(--pri-cyan)" },
+    { label: "Approved Dossiers", val: approved, icon: "🏆", trend: "96.4% success rate", trendClass: "trend-pill-up", color: "var(--acc-emerald)" },
+    { label: "Action Required", val: needAction, icon: "⚠️", trend: `${needAction} flagged files`, trendClass: "trend-pill-warn", color: "var(--acc-amber)" }
+  ];
+
+  const statsGrid = $("#dash-stats-grid");
+  if (statsGrid) {
+    statsGrid.innerHTML = statsData.map((s, idx) => `
+      <div class="stat-metric-card">
+        <div class="stat-icon-wrap" style="background:rgba(255,255,255,0.05); color:${s.color};">
+          <span style="font-size:1.6rem;">${s.icon}</span>
+        </div>
+        <div style="color:var(--text-muted); font-size:0.85rem; font-weight:600;">${s.label}</div>
+        <div class="stat-num-animated" id="stat-count-${idx}">0</div>
+        <div class="stat-trend-row">
+          <span class="${s.trendClass}">${s.trend}</span>
+        </div>
+      </div>
+    `).join("");
+
+    statsData.forEach((s, idx) => {
+      animateValue(document.getElementById(`stat-count-${idx}`), 0, s.val, 700);
+    });
+  }
+
+  const appList = $("#dash-applications-list");
+  if (appList) {
+    appList.innerHTML = list.map(([id, a]) => {
+      const isFin = FIN.includes(a.status);
+      const p = isFin ? 100 : Math.round((a.stage / 4) * 100);
+      const badge = getStatusBadge(a.status);
+
+      const uploadCorrectionBtn = (a.docs && a.docs.length > 0)
+        ? `<button class="btn-futuristic btn-cyan btn-sm" type="button" onclick="openDocCenterWithApp('${id}')">Upload Correction ⚠️</button>`
+        : "";
+
+      return `
+        <div class="app-card-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+            <div>
+              <b style="font-size:1.1rem; font-family:'JetBrains Mono', monospace;">${id}</b>
+              <span style="color:var(--text-muted); font-size:0.85rem; margin-left:8px;">&bull; ${a.type} &bull; Submitted ${a.submitted}</span>
+            </div>
+            <span class="badge-status ${badge}"><span class="status-dot"></span> ${a.status}</span>
+          </div>
+          <div class="animated-progress-wrap" style="margin-bottom:14px;">
+            <div class="progress-track">
+              <div class="progress-fill-bar" style="width:${p}%;"></div>
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="trackFromExternal('${id}')">Track Dossier →</button>
+            ${uploadCorrectionBtn}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+function trackFromExternal(id) {
+  if (APPS[id]) {
+    $("#appno").value = id;
+    $("#apptype").value = APPS[id].type;
+    location.hash = "#track";
+    searchDossier();
+  }
+}
+
+/* --------------------------------------------------------------------------
+   DOCUMENT CENTER & ADVANCED FILE OCR LOGIC
+   -------------------------------------------------------------------------- */
+function drawUploadCenter() {
+  const userApps = (user && user.role === "admin") ? Object.keys(APPS) : (user ? user.apps : ["SCH-2026-1001", "CER-2026-2002", "ADM-2026-3003", "SCH-2026-1006"]);
+  const appsWithIssues = userApps.filter(id => APPS[id] && APPS[id].docs && APPS[id].docs.length > 0);
+  const container = $("#upload-cards-container");
+  if (!container) return;
+
+  if (!appsWithIssues.length) {
+    container.innerHTML = `
+      <div class="alert-box-futuristic ok" style="padding:24px;">
+        <div>
+          <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:6px;">✅ All Dossiers Fully Verified</h3>
+          <p style="color:var(--text-main); font-size:0.92rem; margin:0;">
+            No documents are currently flagged for correction across your monitored portfolio.
+          </p>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (!appsWithIssues.includes(selectedUploadApp)) {
+    selectedUploadApp = appsWithIssues[0];
+  }
+
+  const curApp = APPS[selectedUploadApp];
+
+  container.innerHTML = `
+    <div class="glass-card" style="margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <label class="form-label" for="upload-app-select">Select Application Requiring Corrections:</label>
+          <select class="select-futuristic" id="upload-app-select" style="min-width:240px;">
+            ${appsWithIssues.map(id => `
+              <option value="${id}" ${id === selectedUploadApp ? "selected" : ""}>${id} (${APPS[id].type} &bull; ${APPS[id].docs.length} flagged)</option>
+            `).join("")}
+          </select>
+        </div>
+        <span class="badge-status b-amber"><span class="status-dot"></span> Action Required</span>
+      </div>
+    </div>
+
+    <div class="docs-grid">
+      ${curApp.docs.map((d, k) => `
+        <div class="doc-item-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span class="doc-file-type-pill">PDF / JPG</span>
+              <span class="badge-status b-amber" style="font-size:0.75rem;"><span class="status-dot"></span> Replace Required</span>
+            </div>
+            <h4 style="font-size:1.05rem; font-weight:800; margin-bottom:8px;">${d.n}</h4>
+            <div class="alert-box-futuristic warn" style="margin-bottom:14px; font-size:0.85rem;">
+              <div>
+                <b>Flagged Cause:</b> ${d.i}<br>
+                <b>Remedy:</b> ${d.f}
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="form-label" for="doc-file-input-${k}">Upload replacement scan:</label>
+            <input type="file" class="input-futuristic" id="doc-file-input-${k}" accept=".pdf,.jpg,.jpeg,.png">
+          </div>
+        </div>
+      `).join("")}
+    </div>
+
+    <div id="upload-err-box" class="alert-box-futuristic warn" style="display:none; margin-top:20px;">
+      <span id="upload-err-text"></span>
+    </div>
+
+    <div style="margin-top:24px;">
+      <button class="btn-futuristic btn-primary" id="btn-submit-corrections" type="button" onclick="submitDocCorrections()">
+        📤 Submit All Corrected Documents for AI Re-Verification
+      </button>
+    </div>
+  `;
+
+  const selElem = $("#upload-app-select");
+  if (selElem) {
+    selElem.onchange = e => {
+      selectedUploadApp = e.target.value;
+      drawUploadCenter();
+    };
+  }
+}
+
+function handleIncomingFile(file) {
+  if (!file) return;
+  if (!/\.(pdf|jpe?g|png)$/i.test(file.name)) {
+    showToast(`Invalid format: ${file.name}. Only PDF, JPG, and PNG are supported.`);
+    return;
+  }
+  if (file.size > 2 * 1024 * 1024) {
+    showToast(`File too large: ${file.name} exceeds 2 MB.`);
+    return;
+  }
+
+  showToast(`Loaded ${file.name} (Ready for submission)`);
+  const firstInput = document.getElementById("doc-file-input-0");
+  if (firstInput) {
+    try {
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(file);
+      firstInput.files = dataTransfer.files;
+    } catch(e) {}
+  }
+}
+
+function submitDocCorrections() {
+  const a = APPS[selectedUploadApp];
+  const errBox = $("#upload-err-box");
+  const errText = $("#upload-err-text");
+  if (errBox) errBox.style.display = "none";
+
+  for (let k = 0; k < a.docs.length; k++) {
+    const fInput = document.getElementById(`doc-file-input-${k}`);
+    const file = fInput && fInput.files ? fInput.files[0] : null;
+
+    if (!file) {
+      if (errBox && errText) {
+        errBox.style.display = "flex";
+        errText.textContent = `Please choose a replacement file for "${a.docs[k].n}".`;
+      }
+      return;
+    }
+    if (!/\.(pdf|jpe?g|png)$/i.test(file.name)) {
+      if (errBox && errText) {
+        errBox.style.display = "flex";
+        errText.textContent = `"${file.name}" is not a valid PDF, JPG, or PNG file.`;
+      }
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      if (errBox && errText) {
+        errBox.style.display = "flex";
+        errText.textContent = `"${file.name}" exceeds the maximum allowed 2 MB file size limit.`;
+      }
+      return;
+    }
+  }
+
+  // Animated Upload Progress Simulation
+  const progressBox = $("#upload-progress-box");
+  const fillBar = $("#upload-fill-bar");
+  const pctText = $("#upload-pct-text");
+  const statusText = $("#upload-status-text");
+
+  if (progressBox) progressBox.classList.add("active");
+  let progress = 0;
+
+  const timer = setInterval(() => {
+    progress += 20;
+    if (fillBar) fillBar.style.width = `${progress}%`;
+    if (pctText) pctText.textContent = `${progress}%`;
+
+    if (progress === 40 && statusText) statusText.textContent = "AI OCR analyzing DPI resolution and stamp integrity...";
+    if (progress === 80 && statusText) statusText.textContent = "Finalizing signature verification against registry...";
+
+    if (progress >= 100) {
+      clearInterval(timer);
+      setTimeout(() => {
+        if (progressBox) progressBox.classList.remove("active");
+        Object.assign(a, {
+          docs: [],
+          action: false,
+          badge: "b-cyan",
+          delay: "",
+          explain: "Your corrected documents were received and successfully re-verified by AI OCR. Application moved to panel review.",
+          actionText: "No action required at present.",
+          next: "Officers will conduct final review. Please wait for status notifications."
+        });
+
+        NOTES.unshift({
+          id: selectedUploadApp,
+          cat: "Documents",
+          t: "Corrections Re-verified ✓",
+          b: "b-green",
+          m: `Document corrections for ${selectedUploadApp} were inspected and accepted for re-verification.`,
+          d: "Just now",
+          r: 0
+        });
+
+        updateNotiCountBadge();
+        showToast(`Corrections for ${selectedUploadApp} verified successfully!`);
+
+        const container = $("#upload-cards-container");
+        if (container) {
+          container.innerHTML = `
+            <div class="alert-box-futuristic ok" style="padding:28px;">
+              <div>
+                <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:8px;">✅ Corrections Submitted &amp; Verified!</h3>
+                <p style="color:var(--text-main); font-size:0.95rem; margin-bottom:16px;">
+                  Dossier <b>${selectedUploadApp}</b> has been updated. All flagged document alerts have been resolved.
+                </p>
+                <button class="btn-futuristic btn-primary btn-sm" type="button" onclick="trackFromExternal('${selectedUploadApp}')">
+                  🔍 Track Updated Application
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      }, 500);
+    }
+  }, 220);
+}
+
+// Drag & drop handlers
+const dropZone = $("#file-drop-area");
+if (dropZone) {
+  ['dragenter', 'dragover'].forEach(eventName => {
+    dropZone.addEventListener(eventName, e => {
+      e.preventDefault();
+      dropZone.classList.add('dragover');
+    }, false);
+  });
+
+  ['dragleave', 'drop'].forEach(eventName => {
+    dropZone.addEventListener(eventName, e => {
+      e.preventDefault();
+      dropZone.classList.remove('dragover');
+    }, false);
+  });
+
+  dropZone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    const dt = e.dataTransfer;
+    const files = dt.files;
+    if (files.length) {
+      handleIncomingFile(files[0]);
+    }
+  });
+}
+
+const globalFileInput = $("#global-file-input");
+if (globalFileInput) {
+  globalFileInput.addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (file) handleIncomingFile(file);
+  });
+}
+
+/* --------------------------------------------------------------------------
+   NOTIFICATION CENTER LOGIC
+   -------------------------------------------------------------------------- */
+function updateNotiCountBadge() {
+  const unreadCount = NOTES.filter(n => !n.r).length;
+  const countElem = $("#sidebar-noti-count");
+  const dotElem = $("#topbar-noti-dot");
+
+  if (countElem) {
+    countElem.textContent = unreadCount;
+    countElem.style.display = unreadCount ? "inline-block" : "none";
+  }
+  if (dotElem) {
+    dotElem.style.display = unreadCount ? "block" : "none";
+  }
+}
+
+function drawNotifications() {
+  updateNotiCountBadge();
+  const listContainer = $("#notifications-list-container");
+  if (!listContainer) return;
+
+  const filtered = NOTES.filter(n => {
+    if (activeNotiFilter === "unread") return !n.r;
+    if (activeNotiFilter === "all") return true;
+    return n.cat === activeNotiFilter;
+  });
+
+  if (!filtered.length) {
+    listContainer.innerHTML = `
+      <div class="glass-card" style="text-align:center; padding:40px 20px;">
+        <span style="font-size:2rem; margin-bottom:8px; display:block;">📭</span>
+        <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:4px;">No Notifications Found</h3>
+        <p style="color:var(--text-muted); font-size:0.88rem;">No alerts match the selected filter category.</p>
+      </div>
+    `;
+    return;
+  }
+
+  listContainer.innerHTML = filtered.map((n, idx) => {
+    const actionBtnHtml = n.r
+      ? '<span style="font-size:0.75rem; color:var(--text-sub);">Read</span>'
+      : `<button class="btn-futuristic btn-ghost btn-sm" type="button" onclick="markNotificationRead(${idx})">Mark Read</button>`;
+
+    return `
+      <div class="noti-item-card ${n.r ? "" : "unread"}">
+        <div style="flex:1;">
+          <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <span class="badge-status ${n.b}"><span class="status-dot"></span> ${n.t}</span>
+            <b style="font-family:'JetBrains Mono', monospace; font-size:0.85rem; cursor:pointer; color:var(--pri-cyan);" onclick="trackFromExternal('${n.id}')">${n.id}</b>
+            <span style="color:var(--text-sub); font-size:0.78rem;">&bull; ${n.d}</span>
+          </div>
+          <p style="color:var(--text-main); font-size:0.92rem; margin:0; line-height:1.5;">${n.m}</p>
+        </div>
+        <div>
+          ${actionBtnHtml}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function markNotificationRead(index) {
+  const filtered = NOTES.filter(n => {
+    if (activeNotiFilter === "unread") return !n.r;
+    if (activeNotiFilter === "all") return true;
+    return n.cat === activeNotiFilter;
+  });
+  if (filtered[index]) {
+    filtered[index].r = 1;
+    drawNotifications();
+    showToast("Notification marked as read");
+  }
+}
+
+const btnMarkAll = $("#btn-mark-all-read");
+if (btnMarkAll) {
+  btnMarkAll.addEventListener("click", () => {
+    NOTES.forEach(n => n.r = 1);
+    drawNotifications();
+    showToast("All notifications marked as read");
+  });
+}
+
+$$(".noti-filter-btn").forEach(btn => {
+  btn.onclick = () => {
+    $$(".noti-filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeNotiFilter = btn.dataset.cat;
+    drawNotifications();
+  };
+});
+
+/* --------------------------------------------------------------------------
+   GLOBAL DIRECTORY SEARCH LOGIC
+   -------------------------------------------------------------------------- */
+function drawSearchDirectory() {
+  const qElem = $("#dir-query");
+  const tElem = $("#dir-type");
+  const sElem = $("#dir-status");
+  if (!qElem || !tElem || !sElem) return;
+
+  const q = qElem.value.trim().toLowerCase();
+  const t = tElem.value;
+  const s = sElem.value;
+
+  const results = Object.entries(APPS).filter(([id, a]) => {
+    const matchQ = !q || (id + a.name + a.status + a.type).toLowerCase().includes(q);
+    const matchT = !t || a.type === t;
+    const matchS = !s || a.status === s;
+    return matchQ && matchT && matchS;
+  });
+
+  const countLabel = $("#dir-count-label");
+  if (countLabel) countLabel.textContent = `Displaying ${results.length} of ${Object.keys(APPS).length} institutional dossiers`;
+
+  const container = $("#dir-results-container");
+  if (!container) return;
+
+  if (!results.length) {
+    container.innerHTML = `
+      <div class="alert-box-futuristic warn">
+        No application records match your filter criteria. Clear your query or try a different keyword.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = results.map(([id, a]) => {
+    const badge = getStatusBadge(a.status);
+    return `
+      <div class="glass-card" style="margin-bottom:12px; padding:18px 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+              <b style="font-size:1.1rem; font-family:'JetBrains Mono', monospace;">${id}</b>
+              <span class="badge-status ${badge}"><span class="status-dot"></span> ${a.status}</span>
+            </div>
+            <div style="color:var(--text-muted); font-size:0.85rem;">
+              Applicant: <b>${a.name}</b> &bull; Category: ${a.type} &bull; Submitted: ${a.submitted}
+            </div>
+          </div>
+          <button class="btn-futuristic btn-primary btn-sm" type="button" onclick="trackFromExternal('${id}')">
+            Track Dossier →
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+["dir-query", "dir-type", "dir-status"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) {
+    el.addEventListener("input", drawSearchDirectory);
+    el.addEventListener("change", drawSearchDirectory);
+  }
+});
+
+/* --------------------------------------------------------------------------
+   SUBSCRIPTIONS & DEMONSTRATION PAYMENT CHECKOUT
+   -------------------------------------------------------------------------- */
+function setBillingCycle(cycle) {
+  currentBillingCycle = cycle;
+  $("#btn-monthly").classList.toggle("active", cycle === "monthly");
+  $("#btn-yearly").classList.toggle("active", cycle === "yearly");
+
+  if (cycle === "yearly") {
+    $("#price-standard").innerHTML = `₹1,799 <small>/ year</small>`;
+    $("#price-premium").innerHTML = `₹2,999 <small>/ year</small>`;
+    $("#subtext-standard").textContent = "Equivalent to ₹149 / mo (Billed annually)";
+    $("#subtext-premium").textContent = "Equivalent to ₹249 / mo (Billed annually)";
+  } else {
+    $("#price-standard").innerHTML = `₹149 <small>/ month</small>`;
+    $("#price-premium").innerHTML = `₹249 <small>/ month</small>`;
+    $("#subtext-standard").textContent = "₹1,799 / year";
+    $("#subtext-premium").textContent = "₹2,999 / year";
+  }
+}
+
+function openSelectedTier(tier) {
+  let price = 0;
+  let cycle = currentBillingCycle === "yearly" ? "1 Year" : "1 Month";
+  if (tier === "Standard") {
+    price = currentBillingCycle === "yearly" ? 1799 : 149;
+  } else if (tier === "Premium") {
+    price = currentBillingCycle === "yearly" ? 2999 : 249;
+  }
+  openCheckoutModal(`${tier} ${currentBillingCycle === "yearly" ? "Yearly" : "Monthly"}`, price, cycle);
+}
+
+function openCheckoutModal(planName, price, cycle) {
+  checkoutPlanData = { name: planName, price: price, cycle: cycle };
+  $("#checkout-plan-title").textContent = planName;
+  $("#checkout-plan-cycle").textContent = cycle;
+  $("#checkout-total-price").textContent = `₹${price}`;
+
+  $("#checkout-modal-body").style.display = "block";
+  $("#checkout-success-body").style.display = "none";
+  $("#checkout-modal").classList.add("active");
+
+  startQrTimer();
+}
+
+function closeCheckoutModal() {
+  if (qrInterval) clearInterval(qrInterval);
+  const m = $("#checkout-modal");
+  if (m) m.classList.remove("active");
+}
+
+function selectPayMethod(method) {
+  selectedPayMethodName = method;
+  $$(".pay-method-card").forEach(c => c.classList.toggle("selected", c.dataset.method === method));
+  
+  const upiGroup = $("#upi-input-group");
+  const qrGroup = $("#qr-display-group");
+
+  if (method === "qr") {
+    upiGroup.style.display = "none";
+    qrGroup.style.display = "flex";
+  } else {
+    upiGroup.style.display = "flex";
+    qrGroup.style.display = "none";
+  }
+}
+
+function startQrTimer() {
+  let sec = 299;
+  if (qrInterval) clearInterval(qrInterval);
+  qrInterval = setInterval(() => {
+    sec--;
+    if (sec <= 0) {
+      clearInterval(qrInterval);
+      const timerEl = $("#qr-timer");
+      if (timerEl) timerEl.textContent = "Expired";
+      return;
+    }
+    const m = String(Math.floor(sec / 60)).padStart(2, '0');
+    const s = String(sec % 60).padStart(2, '0');
+    const timerEl = $("#qr-timer");
+    if (timerEl) timerEl.textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+function simulatePaymentProcessing() {
+  const btn = $("#btn-confirm-checkout");
+  if (!btn) return;
+  btn.textContent = "Verifying with Banking Network...";
+  btn.style.opacity = "0.7";
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.textContent = "Confirm & Activate Plan";
+    btn.style.opacity = "1";
+    btn.disabled = false;
+
+    $("#checkout-modal-body").style.display = "none";
+    $("#checkout-success-body").style.display = "block";
+
+    const txId = "TXN-ST-" + Math.floor(100000 + Math.random() * 900000);
+    $("#success-tx-ref").textContent = txId;
+    $("#success-plan-name").textContent = checkoutPlanData.name;
+
+    activePlan = checkoutPlanData.name;
+    const planMsg = $("#planmsg");
+    if (planMsg) planMsg.innerHTML = `Active Plan: <b>${activePlan}</b> &bull; Activated via Demo UPI Gateway (${txId}).`;
+    const topbarPlan = $("#topbar-plan-name");
+    if (topbarPlan) topbarPlan.textContent = `${activePlan} Active`;
+
+    triggerConfetti();
+    showToast(`Plan upgraded to ${activePlan}!`);
+  }, 1400);
+}
+
+function triggerConfetti() {
+  const c = document.getElementById("confetti-canvas");
+  if (!c) return;
+  const ctx2 = c.getContext("2d");
+  c.width = window.innerWidth;
+  c.height = window.innerHeight;
+
+  const confs = [];
+  const colors = ["#3b82f6", "#06b6d4", "#8b5cf6", "#10b981", "#f59e0b", "#ec4899"];
+  for (let i = 0; i < 80; i++) {
+    confs.push({
+      x: c.width / 2,
+      y: c.height / 2,
+      vx: (Math.random() - 0.5) * 14,
+      vy: (Math.random() - 0.7) * 14,
+      size: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      alpha: 1
+    });
+  }
+
+  function loop() {
+    ctx2.clearRect(0, 0, c.width, c.height);
+    let alive = false;
+    confs.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.25;
+      p.alpha -= 0.015;
+      if (p.alpha > 0) {
+        alive = true;
+        ctx2.fillStyle = p.color;
+        ctx2.globalAlpha = p.alpha;
+        ctx2.fillRect(p.x, p.y, p.size, p.size);
+      }
+    });
+    if (alive) requestAnimationFrame(loop);
+    else ctx2.clearRect(0, 0, c.width, c.height);
+  }
+  loop();
+}
+
+// Modal Click Outside & Escape Key Listener
+window.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeCheckoutModal();
+  if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+    e.preventDefault();
+    location.hash = "#search";
+    const q = $("#dir-query");
+    if (q) q.focus();
+  }
+});
+
+const chkModal = $("#checkout-modal");
+if (chkModal) {
+  chkModal.addEventListener("click", e => {
+    if (e.target === chkModal) closeCheckoutModal();
+  });
+}
+
+/* --------------------------------------------------------------------------
+   ANALYTICS & DATA VISUALIZATIONS (GLOWING CHARTS)
+   -------------------------------------------------------------------------- */
+function drawAnalytics() {
+  const apps = Object.values(APPS);
+  const total = apps.length;
+  const needCorr = apps.filter(a => a.docs && a.docs.length > 0).length;
+
+  const kpiGrid = $("#analytics-kpi-grid");
+  if (kpiGrid) {
+    kpiGrid.innerHTML = `
+      <div class="stat-metric-card">
+        <div class="stat-icon-wrap" style="background:rgba(59,130,246,0.15); color:var(--pri-blue);">
+          <span style="font-size:1.6rem;">📁</span>
+        </div>
+        <div style="color:var(--text-muted); font-size:0.85rem; font-weight:600;">Total Ingested Dossiers</div>
+        <div class="stat-num-animated">${total}</div>
+        <div class="stat-trend-row"><span class="trend-pill-up">+8.4% intake velocity</span></div>
+      </div>
+      <div class="stat-metric-card">
+        <div class="stat-icon-wrap" style="background:rgba(245,158,11,0.15); color:var(--acc-amber);">
+          <span style="font-size:1.6rem;">⚠️</span>
+        </div>
+        <div style="color:var(--text-muted); font-size:0.85rem; font-weight:600;">Correction Flag Rate</div>
+        <div class="stat-num-animated">${Math.round((needCorr / total) * 100)}%</div>
+        <div class="stat-trend-row"><span class="trend-pill-warn">${needCorr} active correction requests</span></div>
+      </div>
+      <div class="stat-metric-card">
+        <div class="stat-icon-wrap" style="background:rgba(6,182,212,0.15); color:var(--pri-cyan);">
+          <span style="font-size:1.6rem;">⏱</span>
+        </div>
+        <div style="color:var(--text-muted); font-size:0.85rem; font-weight:600;">Average Days to Decision</div>
+        <div class="stat-num-animated">12 d</div>
+        <div class="stat-trend-row"><span class="trend-pill-up">4.2x faster than manual</span></div>
+      </div>
+      <div class="stat-metric-card">
+        <div class="stat-icon-wrap" style="background:rgba(16,185,129,0.15); color:var(--acc-emerald);">
+          <span style="font-size:1.6rem;">📉</span>
+        </div>
+        <div style="color:var(--text-muted); font-size:0.85rem; font-weight:600;">Repeat Inquiries Drop</div>
+        <div class="stat-num-animated">-38%</div>
+        <div class="stat-trend-row"><span class="trend-pill-up">Verified plain-English impact</span></div>
+      </div>
+    `;
+  }
+
+  // Status Distribution (Interactive Donut)
+  const statuses = ["Submitted", "Document Verification", "Under Review", "Approved", "Rejected"];
+  const counts = statuses.map(s => apps.filter(a => a.status === s).length);
+  const colors = ["#3b82f6", "#8b5cf6", "#06b6d4", "#10b981", "#ef4444"];
+
+  let cumulativePct = 0;
+  const strokeSegments = counts.map((c, i) => {
+    const pct = (c / total) * 100;
+    const strokeDash = `${pct} ${100 - pct}`;
+    const strokeDashOffset = -cumulativePct;
+    cumulativePct += pct;
+    return `<circle class="donut-circle" cx="21" cy="21" r="15.915" stroke="${colors[i]}" stroke-dasharray="${strokeDash}" stroke-dashoffset="${strokeDashOffset}"></circle>`;
+  }).join("");
+
+  const donutArea = $("#status-donut-chart-area");
+  if (donutArea) {
+    donutArea.innerHTML = `
+      <svg class="donut-svg" viewBox="0 0 42 42">
+        ${strokeSegments}
+      </svg>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        ${statuses.map((s, i) => `
+          <div style="display:flex; align-items:center; gap:8px; font-size:0.85rem;">
+            <div style="width:10px; height:10px; border-radius:50%; background:${colors[i]};"></div>
+            <span style="color:var(--text-muted);">${s}:</span>
+            <b>${counts[i]}</b>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  // Horizontal Category Bars
+  const categories = ["Scholarship", "Certificate", "Admission", "Job", "License"];
+  const catColors = ["#3b82f6", "#06b6d4", "#10b981", "#8b5cf6", "#f59e0b"];
+  const catBars = $("#category-bars-area");
+  if (catBars) {
+    catBars.innerHTML = categories.map((cat, i) => {
+      const c = apps.filter(a => a.type === cat).length;
+      const pct = Math.round((c / total) * 100);
+      return `
+        <div class="glowing-bar-row">
+          <span class="g-bar-label">${cat}</span>
+          <div class="g-bar-track">
+            <div class="g-bar-fill" style="width:${pct}%; background:${catColors[i]}; box-shadow:0 0 10px ${catColors[i]};"></div>
+          </div>
+          <b style="font-size:0.88rem; width:45px; text-align:right;">${c}</b>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // Turnaround Stages
+  const stageBenchmarks = [["Submitted Phase", 1], ["Verification Phase", 4], ["Panel Review Phase", 5], ["Final Decision Phase", 2]];
+  const stageBars = $("#stage-velocity-bars-area");
+  if (stageBars) {
+    stageBars.innerHTML = stageBenchmarks.map(([name, days]) => `
+      <div class="glowing-bar-row">
+        <span class="g-bar-label" style="width:160px;">${name}</span>
+        <div class="g-bar-track">
+          <div class="g-bar-fill" style="width:${(days / 6) * 100}%; background:var(--pri-cyan); box-shadow:0 0 10px var(--pri-cyan);"></div>
+        </div>
+        <b style="font-size:0.88rem; width:45px; text-align:right;">${days} d</b>
+      </div>
+    `).join("");
+  }
+
+  // Common Delay Reasons
+  const delayReasons = [["Unclear Scan Resolution", 42], ["Missing Certificate Page", 31], ["Expired Medical Cert", 17], ["Name Discrepancy", 10]];
+  const delayBars = $("#delay-reasons-bars-area");
+  if (delayBars) {
+    delayBars.innerHTML = delayReasons.map(([reason, pct]) => `
+      <div class="glowing-bar-row">
+        <span class="g-bar-label" style="width:170px;">${reason}</span>
+        <div class="g-bar-track">
+          <div class="g-bar-fill" style="width:${(pct / 50) * 100}%; background:var(--acc-amber); box-shadow:0 0 10px var(--acc-amber);"></div>
+        </div>
+        <b style="font-size:0.88rem; width:45px; text-align:right;">${pct}%</b>
+      </div>
+    `).join("");
+  }
+}
+
+/* --------------------------------------------------------------------------
+   AI COPILOT SIMULATOR (HELP CENTER)
+   -------------------------------------------------------------------------- */
+const AI_COPILOT_ANSWERS = {
+  "What does Document Verification mean?": "In Document Verification, institutional officers audit your income, marks, and identification scans for clarity, validity, and metadata matching. You do not need to take action unless an alert appears in your dashboard.",
+  "Why is my verification delayed?": "Delays generally occur due to high monthly intake volume (e.g. scholarship cycles) or pending re-inspection of flagged blurry scans. Our system projects estimated completion dates based on historical benchmarks.",
+  "How do I fix a flagged document?": "Simply open the Document Center tab, choose your flagged application, review the specific issue, and drag in a fresh PDF or JPG under 2 MB. It is automatically validated by AI OCR.",
+  "How do I complete admission?": "Once your status reaches 'Approved', collect your official digital letter from the dashboard, settle the fee payment, and present your original certificates to the admissions office."
+};
+
+function askAiCopilot(question) {
+  const respElem = $("#ai-copilot-response");
+  if (!respElem) return;
+
+  respElem.innerHTML = `<em>Thinking...</em>`;
+  setTimeout(() => {
+    const answer = AI_COPILOT_ANSWERS[question] || "I have analyzed your inquiry. Our automated registry updates status every 24 hours. For specific application assistance, check the Live Tracking tab.";
+    respElem.innerHTML = `
+      <b style="color:var(--pri-cyan);">SmartTrack Copilot Response:</b><br>
+      ${answer}
+    `;
+  }, 400);
+}
+
+/* --------------------------------------------------------------------------
+   AUTHENTICATION LOGIC (STUDENT & ADMIN DEMO)
+   -------------------------------------------------------------------------- */
+function setLoginRole(role) {
+  $("#tab-student").classList.toggle("active", role === "student");
+  $("#tab-admin").classList.toggle("active", role === "admin");
+  fillDemoCredentials(role);
+}
+
+function fillDemoCredentials(role) {
+  if (role === "admin") {
+    $("#lu").value = "admin@demo.edu";
+    $("#lp").value = "admin123";
+  } else {
+    $("#lu").value = "student@demo.edu";
+    $("#lp").value = "demo123";
+  }
+}
+
+function togglePasswordVisibility() {
+  const pInput = $("#lp");
+  const eye = $("#pw-eye-icon");
+  if (!pInput || !eye) return;
+  if (pInput.type === "password") {
+    pInput.type = "text";
+    eye.innerHTML = `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
+  } else {
+    pInput.type = "password";
+    eye.innerHTML = `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`;
+  }
+}
+
+function updateAuthUi() {
+  const isAuth = !!user;
+  const authLabel = $("#auth-label");
+  const dispName = $("#user-display-name");
+  const dispRole = $("#user-display-role");
+  const avatarText = $("#user-avatar-text");
+
+  if (authLabel) authLabel.textContent = isAuth ? "Sign Out" : "Sign In";
+  if (dispName) dispName.textContent = isAuth ? user.name : "Guest User";
+  if (dispRole) dispRole.textContent = isAuth ? (user.role === "admin" ? "Admin Officer" : "Student") : "Click to Login";
+  if (avatarText) avatarText.textContent = isAuth ? user.name[0] : "G";
+}
+
+function loginSubmit() {
+  const uEmail = $("#lu").value.trim().toLowerCase();
+  const uPw = $("#lp").value;
+  const errBox = $("#login-err-banner");
+  const errText = $("#login-err-text");
+
+  const account = USERS[uEmail];
+  if (!account || account.pw !== uPw) {
+    if (errBox && errText) {
+      errBox.style.display = "flex";
+      errText.textContent = "Invalid email or password. Use one of the demo autofill buttons below.";
+    }
+    return;
+  }
+
+  user = account;
+  if (errBox) errBox.style.display = "none";
+  $("#lp").value = "";
+  updateAuthUi();
+  showToast(`Signed in as ${user.name}`);
+
+  const target = (user.role === "admin" && nextRoute === "dashboard") ? "analytics" : nextRoute;
+  location.hash = `#${target}`;
+  nextRoute = "dashboard";
+}
+
+const btnLoginSubmit = $("#btn-login-submit");
+if (btnLoginSubmit) btnLoginSubmit.addEventListener("click", loginSubmit);
+
+const lpInput = $("#lp");
+if (lpInput) lpInput.addEventListener("keydown", e => { if (e.key === "Enter") loginSubmit(); });
+
+const navAuth = $("#nav-auth");
+if (navAuth) {
+  navAuth.addEventListener("click", e => {
+    if (user) {
+      e.preventDefault();
+      user = null;
+      updateAuthUi();
+      showToast("Signed out successfully.");
+      location.hash = "#home";
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   PAGE HOOKS TABLE
+   -------------------------------------------------------------------------- */
+const PAGE_HOOKS = {
+  dashboard: drawDashboard,
+  upload: drawUploadCenter,
+  notifications: drawNotifications,
+  search: drawSearchDirectory,
+  analytics: drawAnalytics
+};
+
+/* --------------------------------------------------------------------------
+   INITIALIZATION & SPLASH TIMEOUT
+   -------------------------------------------------------------------------- */
+window.addEventListener("DOMContentLoaded", () => {
+  setTimeout(() => {
+    const splash = $("#splash-loading");
+    if (splash) {
+      splash.style.opacity = "0";
+      setTimeout(() => splash.remove(), 500);
+    }
+  }, 450);
+
+  updateAuthUi();
+  updateNotiCountBadge();
+  route();
+});
+</script>
+
+
+</body></html>
